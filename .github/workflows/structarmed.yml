@@ -6,25 +6,38 @@ on:
 
 name: structarmed
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.head_ref || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   structarmed:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.2'
+          php-version: '8.4'
           coverage: none
 
-      - name: Install dependencies
+      - name: Install Composer dependencies
         uses: ramsey/composer-install@v3
+        with:
+          dependency-versions: highest
 
+      # StructArmed is isolated in vendor-bin/structarmed via bamarni/composer-bin-plugin.
       - name: Install StructArmed
-        run: composer require --dev boundwize/structarmed --no-interaction --no-progress
+        run: composer bin structarmed install --no-interaction --no-progress
 
       - name: Run StructArmed
-        run: vendor/bin/structarmed analyse
+        run: composer structarmed
