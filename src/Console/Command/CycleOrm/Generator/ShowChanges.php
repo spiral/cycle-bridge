@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Spiral\Cycle\Console\Command\CycleOrm\Generator;
 
+use Cycle\Database\Schema\AbstractColumn;
 use Cycle\Database\Schema\AbstractTable;
 use Cycle\Database\Schema\ComparatorInterface;
 use Cycle\Schema\GeneratorInterface;
@@ -21,6 +22,7 @@ final class ShowChanges implements GeneratorInterface
         private readonly OutputInterface $output,
     ) {}
 
+    #[\Override]
     public function run(Registry $registry): Registry
     {
         $this->changes = [];
@@ -102,6 +104,7 @@ final class ShowChanges implements GeneratorInterface
         }
 
         foreach ($cmp->alteredColumns() as $column) {
+            /** @var AbstractColumn $column Each altered column comes as [current, initial] */
             $column = $column[0];
             $this->output->writeln("    - alter column <fg=yellow>{$column->getName()}</fg=yellow>");
         }

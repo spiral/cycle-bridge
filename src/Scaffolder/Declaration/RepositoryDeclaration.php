@@ -11,6 +11,7 @@ class RepositoryDeclaration extends AbstractDeclaration
 {
     public const TYPE = 'repository';
 
+    #[\Override]
     public function declare(): void
     {
         $this->namespace->addUse(Repository::class);

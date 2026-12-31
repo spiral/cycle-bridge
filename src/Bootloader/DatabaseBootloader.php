@@ -26,6 +26,8 @@ final class DatabaseBootloader extends Bootloader implements SingletonInterface
 
     /**
      * Init database config.
+     *
+     * @param ConfiguratorInterface<*> $config
      */
     public function init(Container $container, ConfiguratorInterface $config): void
     {

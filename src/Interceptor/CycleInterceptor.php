@@ -27,6 +27,7 @@ class CycleInterceptor implements CoreInterceptorInterface
         protected ORMInterface $orm,
     ) {}
 
+    #[\Override]
     public function process(string $controller, string $action, array $parameters, CoreInterface $core): mixed
     {
         $entities = $this->getDeclaredEntities($controller, $action);
@@ -115,6 +116,9 @@ class CycleInterceptor implements CoreInterceptorInterface
         return $this->cache[$key];
     }
 
+    /**
+     * @return \ReflectionClass<object>|null
+     */
     private function getParameterClass(\ReflectionParameter $parameter): ?\ReflectionClass
     {
         $type = $parameter->getType();

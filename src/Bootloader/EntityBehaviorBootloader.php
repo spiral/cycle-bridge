@@ -10,6 +10,7 @@ use Spiral\Boot\Bootloader\Bootloader;
 
 final class EntityBehaviorBootloader extends Bootloader
 {
+    #[\Override]
     public function defineBindings(): array
     {
         return [

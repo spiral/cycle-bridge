@@ -13,6 +13,9 @@ final class CycleConfig extends InjectableConfig
 {
     public const CONFIG = 'cycle';
 
+    /**
+     * @return CollectionFactoryInterface<mixed>
+     */
     public function getDefaultCollectionFactory(): CollectionFactoryInterface
     {
         $config = $this->config['schema']['collections'] ?? [];
@@ -29,7 +32,7 @@ final class CycleConfig extends InjectableConfig
     }
 
     /**
-     * @return array<string, CollectionFactoryInterface>
+     * @return array<string, CollectionFactoryInterface<mixed>>
      */
     public function getCollectionFactories(): array
     {
