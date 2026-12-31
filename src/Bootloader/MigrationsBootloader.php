@@ -33,6 +33,9 @@ final class MigrationsBootloader extends Bootloader
         GeneratorStrategyInterface::class => [self::class, 'initGeneratorStrategy'],
     ];
 
+    /**
+     * @param ConfiguratorInterface<*> $config
+     */
     public function __construct(
         private readonly ConfiguratorInterface $config,
     ) {}

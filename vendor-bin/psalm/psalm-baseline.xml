@@ -1,31 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<files psalm-version="6.20.0@804f03c0c183d149fcd4b8c7c0c9b3fbf836d34c">
-  <file src="src/Annotated/Locator/ListenerEmbeddingsLocator.php">
-    <MissingOverrideAttribute>
-      <code><![CDATA[public function finalize(): void]]></code>
-      <code><![CDATA[public function getEmbeddings(): array]]></code>
-      <code><![CDATA[public function listen(\ReflectionClass $class): void]]></code>
-    </MissingOverrideAttribute>
-  </file>
+<files psalm-version="7.60.0@57fc321ab4ec379d9d70e04b6c1f090b0d508a09">
   <file src="src/Annotated/Locator/ListenerEntityLocator.php">
-    <MissingOverrideAttribute>
-      <code><![CDATA[public function finalize(): void]]></code>
-      <code><![CDATA[public function getEntities(): array]]></code>
-      <code><![CDATA[public function listen(\ReflectionClass $class): void]]></code>
-    </MissingOverrideAttribute>
     <RedundantConditionGivenDocblockType>
       <code><![CDATA[$attribute !== null]]></code>
     </RedundantConditionGivenDocblockType>
   </file>
   <file src="src/Auth/Token.php">
-    <ClassMustBeFinal>
-      <code><![CDATA[Token]]></code>
-    </ClassMustBeFinal>
-    <MissingOverrideAttribute>
-      <code><![CDATA[public function getExpiresAt(): ?\DateTimeInterface]]></code>
-      <code><![CDATA[public function getID(): string]]></code>
-      <code><![CDATA[public function getPayload(): array]]></code>
-    </MissingOverrideAttribute>
     <MissingPropertyType>
       <code><![CDATA[$payload]]></code>
     </MissingPropertyType>
@@ -47,14 +27,6 @@
     <DocblockTypeContradiction>
       <code><![CDATA[$token === null]]></code>
     </DocblockTypeContradiction>
-    <MissingOverrideAttribute>
-      <code><![CDATA[public function create(array $payload, ?\DateTimeInterface $expiresAt = null): TokenInterface]]></code>
-      <code><![CDATA[public function delete(TokenInterface $token): void]]></code>
-      <code><![CDATA[public function load(string $id): ?TokenInterface]]></code>
-    </MissingOverrideAttribute>
-    <PossiblyUndefinedArrayOffset>
-      <code><![CDATA[$hash]]></code>
-    </PossiblyUndefinedArrayOffset>
   </file>
   <file src="src/Bootloader/CycleOrmBootloader.php">
     <InternalClass>
@@ -74,11 +46,6 @@
     <DeprecatedInterface>
       <code><![CDATA[DatabaseBootloader]]></code>
     </DeprecatedInterface>
-  </file>
-  <file src="src/Bootloader/EntityBehaviorBootloader.php">
-    <MissingOverrideAttribute>
-      <code><![CDATA[public function defineBindings(): array]]></code>
-    </MissingOverrideAttribute>
   </file>
   <file src="src/Bootloader/MigrationsBootloader.php">
     <MixedArgument>
@@ -127,7 +94,6 @@
   </file>
   <file src="src/Config/CycleConfig.php">
     <MixedArrayAccess>
-      <code><![CDATA[$config['default']]]></code>
       <code><![CDATA[$this->config['schema']['collections']['factories']]]></code>
     </MixedArrayAccess>
     <MixedArrayOffset>
@@ -143,13 +109,10 @@
     </MixedReturnStatement>
     <MixedReturnTypeCoercion>
       <code><![CDATA[(array) ($this->config['schema']['collections']['factories'] ?? [])]]></code>
-      <code><![CDATA[array<string, CollectionFactoryInterface>]]></code>
+      <code><![CDATA[array<string, CollectionFactoryInterface<mixed>>]]></code>
     </MixedReturnTypeCoercion>
   </file>
   <file src="src/Console/Command/CycleOrm/Generator/ShowChanges.php">
-    <MissingOverrideAttribute>
-      <code><![CDATA[public function run(Registry $registry): Registry]]></code>
-    </MissingOverrideAttribute>
     <MixedArgument>
       <code><![CDATA[$fk->getColumns()]]></code>
       <code><![CDATA[$index->getColumns()]]></code>
@@ -167,7 +130,6 @@
     </MixedArrayAccess>
     <MixedAssignment>
       <code><![CDATA[$column]]></code>
-      <code><![CDATA[$column]]></code>
       <code><![CDATA[$fk]]></code>
       <code><![CDATA[$fk]]></code>
       <code><![CDATA[$index]]></code>
@@ -176,7 +138,6 @@
     <MixedMethodCall>
       <code><![CDATA[getColumns]]></code>
       <code><![CDATA[getColumns]]></code>
-      <code><![CDATA[getName]]></code>
     </MixedMethodCall>
   </file>
   <file src="src/Console/Command/CycleOrm/MigrateCommand.php">
@@ -223,6 +184,10 @@
       <code><![CDATA[DESCRIPTION]]></code>
       <code><![CDATA[NAME]]></code>
     </InvalidClassConstantType>
+    <LooseEqualityComparison>
+      <code><![CDATA[$database->getName() != \end($databases)]]></code>
+      <code><![CDATA[$database->getName() != \end($databases)]]></code>
+    </LooseEqualityComparison>
     <MixedArgument>
       <code><![CDATA[$database]]></code>
     </MixedArgument>
@@ -268,9 +233,6 @@
     </MixedMethodCall>
   </file>
   <file src="src/Console/Command/Migrate/AbstractCommand.php">
-    <MissingOverrideAttribute>
-      <code><![CDATA[protected function defineOptions(): array]]></code>
-    </MissingOverrideAttribute>
     <MixedArgument>
       <code><![CDATA[static::OPTIONS]]></code>
     </MixedArgument>
@@ -327,9 +289,6 @@
     <ArgumentTypeCoercion>
       <code><![CDATA[$element]]></code>
     </ArgumentTypeCoercion>
-    <ClassMustBeFinal>
-      <code><![CDATA[EntityCommand]]></code>
-    </ClassMustBeFinal>
     <InvalidClassConstantType>
       <code><![CDATA[DESCRIPTION]]></code>
       <code><![CDATA[NAME]]></code>
@@ -345,9 +304,6 @@
     </MixedReturnStatement>
   </file>
   <file src="src/Console/Command/Scaffolder/MigrationCommand.php">
-    <ClassMustBeFinal>
-      <code><![CDATA[MigrationCommand]]></code>
-    </ClassMustBeFinal>
     <InvalidClassConstantType>
       <code><![CDATA[DESCRIPTION]]></code>
       <code><![CDATA[NAME]]></code>
@@ -363,26 +319,17 @@
     </PossiblyNullArgument>
   </file>
   <file src="src/Console/Command/Scaffolder/RepositoryCommand.php">
-    <ClassMustBeFinal>
-      <code><![CDATA[RepositoryCommand]]></code>
-    </ClassMustBeFinal>
     <InvalidClassConstantType>
       <code><![CDATA[DESCRIPTION]]></code>
       <code><![CDATA[NAME]]></code>
     </InvalidClassConstantType>
   </file>
   <file src="src/DataGrid/Specification/Filter/ExpressionInjectionFilter.php">
-    <ClassMustBeFinal>
-      <code><![CDATA[ExpressionInjectionFilter]]></code>
-    </ClassMustBeFinal>
     <InvalidClassConstantType>
       <code><![CDATA[INJECTION]]></code>
     </InvalidClassConstantType>
   </file>
   <file src="src/DataGrid/Specification/Filter/FragmentInjectionFilter.php">
-    <ClassMustBeFinal>
-      <code><![CDATA[FragmentInjectionFilter]]></code>
-    </ClassMustBeFinal>
     <InvalidClassConstantType>
       <code><![CDATA[INJECTION]]></code>
     </InvalidClassConstantType>
@@ -391,10 +338,6 @@
     <LessSpecificReturnStatement>
       <code><![CDATA[new $injector($this->expression->getExpression())]]></code>
     </LessSpecificReturnStatement>
-    <MissingOverrideAttribute>
-      <code><![CDATA[public function getValue(): mixed]]></code>
-      <code><![CDATA[public function withValue($value): ?SpecificationInterface]]></code>
-    </MissingOverrideAttribute>
     <MissingParamType>
       <code><![CDATA[$value]]></code>
     </MissingParamType>
@@ -423,9 +366,6 @@
     </InvalidClassConstantType>
   </file>
   <file src="src/DataGrid/Specification/Sorter/InjectionSorter.php">
-    <MissingOverrideAttribute>
-      <code><![CDATA[public function getValue(): string]]></code>
-    </MissingOverrideAttribute>
     <MixedArgument>
       <code><![CDATA[$injector]]></code>
       <code><![CDATA[$injector]]></code>
@@ -435,12 +375,6 @@
     </MixedReturnStatement>
   </file>
   <file src="src/DataGrid/Writer/BetweenWriter.php">
-    <ClassMustBeFinal>
-      <code><![CDATA[BetweenWriter]]></code>
-    </ClassMustBeFinal>
-    <MissingOverrideAttribute>
-      <code><![CDATA[public function write(mixed $source, SpecificationInterface $specification, Compiler $compiler): mixed]]></code>
-    </MissingOverrideAttribute>
     <MixedMethodCall>
       <code><![CDATA[where]]></code>
       <code><![CDATA[where]]></code>
@@ -450,12 +384,6 @@
     </MixedMethodCall>
   </file>
   <file src="src/DataGrid/Writer/PostgresQueryWriter.php">
-    <ClassMustBeFinal>
-      <code><![CDATA[PostgresQueryWriter]]></code>
-    </ClassMustBeFinal>
-    <MissingOverrideAttribute>
-      <code><![CDATA[public function write(mixed $source, SpecificationInterface $specification, Compiler $compiler): mixed]]></code>
-    </MissingOverrideAttribute>
     <MixedArgument>
       <code><![CDATA[$this->fetchValue($specification->getValue())]]></code>
     </MixedArgument>
@@ -464,12 +392,6 @@
     </MixedMethodCall>
   </file>
   <file src="src/DataGrid/Writer/QueryWriter.php">
-    <ClassMustBeFinal>
-      <code><![CDATA[QueryWriter]]></code>
-    </ClassMustBeFinal>
-    <MissingOverrideAttribute>
-      <code><![CDATA[public function write(mixed $source, SpecificationInterface $specification, Compiler $compiler): mixed]]></code>
-    </MissingOverrideAttribute>
     <MissingParamType>
       <code><![CDATA[$source]]></code>
       <code><![CDATA[$source]]></code>
@@ -480,7 +402,6 @@
     <MixedArrayAccess>
       <code><![CDATA[static::ARRAY_OPERATORS[\get_class($filter)]]]></code>
       <code><![CDATA[static::COMPARE_OPERATORS[\get_class($filter)]]]></code>
-      <code><![CDATA[static::SORTER_DIRECTIONS[\get_class($sorter)]]]></code>
       <code><![CDATA[static::SORTER_DIRECTIONS[\get_class($sorter)]]]></code>
     </MixedArrayAccess>
     <MixedAssignment>
@@ -511,10 +432,6 @@
       <code><![CDATA[$property->getType()]]></code>
       <code><![CDATA[$role]]></code>
     </ArgumentTypeCoercion>
-    <MissingOverrideAttribute>
-      <code><![CDATA[public function setValue(FilterInterface $filter, \ReflectionProperty $property, mixed $value): void]]></code>
-      <code><![CDATA[public function supports(\ReflectionNamedType $type): bool]]></code>
-    </MissingOverrideAttribute>
     <MixedArgument>
       <code><![CDATA[$value]]></code>
     </MixedArgument>
@@ -522,7 +439,6 @@
       <code><![CDATA[$this->orm]]></code>
     </MixedAssignment>
     <MixedReturnStatement>
-      <code><![CDATA[$this->orm]]></code>
       <code><![CDATA[$this->orm]]></code>
     </MixedReturnStatement>
     <PossiblyInvalidArrayOffset>
@@ -538,18 +454,10 @@
       <code><![CDATA[self::$cache]]></code>
     </PropertyTypeCoercion>
   </file>
-  <file src="src/Injector/DatabaseInjector.php">
-    <MissingOverrideAttribute>
-      <code><![CDATA[public function createInjection(\ReflectionClass $class, ?string $context = null): DatabaseInterface]]></code>
-    </MissingOverrideAttribute>
-  </file>
   <file src="src/Injector/RepositoryInjector.php">
     <ArgumentTypeCoercion>
       <code><![CDATA[$role]]></code>
     </ArgumentTypeCoercion>
-    <MissingOverrideAttribute>
-      <code><![CDATA[public function createInjection(\ReflectionClass $class, ?string $context = null): RepositoryInterface]]></code>
-    </MissingOverrideAttribute>
     <MixedArgument>
       <code><![CDATA[$role]]></code>
     </MixedArgument>
@@ -562,25 +470,17 @@
     <ArgumentTypeCoercion>
       <code><![CDATA[$controller]]></code>
       <code><![CDATA[$role]]></code>
+      <code><![CDATA[$type->getName()]]></code>
     </ArgumentTypeCoercion>
-    <ClassMustBeFinal>
-      <code><![CDATA[CycleInterceptor]]></code>
-    </ClassMustBeFinal>
     <DeprecatedInterface>
       <code><![CDATA[CoreInterface]]></code>
       <code><![CDATA[CycleInterceptor]]></code>
     </DeprecatedInterface>
-    <MissingOverrideAttribute>
-      <code><![CDATA[public function process(string $controller, string $action, array $parameters, CoreInterface $core): mixed]]></code>
-    </MissingOverrideAttribute>
     <MixedAssignment>
       <code><![CDATA[$value]]></code>
     </MixedAssignment>
   </file>
   <file src="src/LoggerFactory.php">
-    <MissingOverrideAttribute>
-      <code><![CDATA[public function getLogger(?DriverInterface $driver = null): LoggerInterface]]></code>
-    </MissingOverrideAttribute>
     <MixedArrayAccess>
       <code><![CDATA[$this->config['drivers'][$driver->getName()]]]></code>
       <code><![CDATA[$this->config['drivers'][$driver::class]]]></code>
@@ -599,51 +499,26 @@
     </MixedReturnStatement>
   </file>
   <file src="src/Scaffolder/Declaration/Entity/AnnotatedDeclaration.php">
-    <ClassMustBeFinal>
-      <code><![CDATA[AnnotatedDeclaration]]></code>
-    </ClassMustBeFinal>
     <InvalidClassConstantType>
       <code><![CDATA[TYPE]]></code>
     </InvalidClassConstantType>
     <LessSpecificReturnType>
       <code><![CDATA[?string]]></code>
     </LessSpecificReturnType>
-    <MissingOverrideAttribute>
-      <code><![CDATA[public function addField(string $name, string $accessibility, string $type): Property]]></code>
-      <code><![CDATA[public function declare(): void]]></code>
-      <code><![CDATA[public function declareSchema(): void]]></code>
-    </MissingOverrideAttribute>
-    <MixedAssignment>
-      <code><![CDATA[$entities[$attribute]]]></code>
-    </MixedAssignment>
     <RiskyTruthyFalsyComparison>
+      <code><![CDATA[empty($this->$attribute)]]></code>
       <code><![CDATA[empty($this->inflection)]]></code>
     </RiskyTruthyFalsyComparison>
   </file>
   <file src="src/Scaffolder/Declaration/MigrationDeclaration.php">
-    <ClassMustBeFinal>
-      <code><![CDATA[MigrationDeclaration]]></code>
-    </ClassMustBeFinal>
     <InvalidClassConstantType>
       <code><![CDATA[TYPE]]></code>
     </InvalidClassConstantType>
-    <MissingOverrideAttribute>
-      <code><![CDATA[public function declare(): void]]></code>
-    </MissingOverrideAttribute>
-    <MixedAssignment>
-      <code><![CDATA[$type]]></code>
-    </MixedAssignment>
   </file>
   <file src="src/Scaffolder/Declaration/RepositoryDeclaration.php">
-    <ClassMustBeFinal>
-      <code><![CDATA[RepositoryDeclaration]]></code>
-    </ClassMustBeFinal>
     <InvalidClassConstantType>
       <code><![CDATA[TYPE]]></code>
     </InvalidClassConstantType>
-    <MissingOverrideAttribute>
-      <code><![CDATA[public function declare(): void]]></code>
-    </MissingOverrideAttribute>
   </file>
   <file src="src/Schema/Compiler.php">
     <MissingReturnType>
@@ -662,9 +537,6 @@
       <code><![CDATA[$role]]></code>
       <code><![CDATA[$role]]></code>
     </ArgumentTypeCoercion>
-    <ClassMustBeFinal>
-      <code><![CDATA[EntityChecker]]></code>
-    </ClassMustBeFinal>
     <DeprecatedInterface>
       <code><![CDATA[EntityChecker]]></code>
     </DeprecatedInterface>

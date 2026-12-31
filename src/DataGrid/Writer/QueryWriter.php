@@ -42,6 +42,7 @@ class QueryWriter implements WriterInterface
         Specification\Sorter\DescSorter::class => 'DESC',
     ];
 
+    #[\Override]
     public function write(mixed $source, SpecificationInterface $specification, Compiler $compiler): mixed
     {
         return match (true) {

@@ -22,6 +22,9 @@ final class AuthTokensBootloader extends Bootloader
         AnnotatedBootloader::class,
     ];
 
+    /**
+     * @param ConfiguratorInterface<*> $config
+     */
     public function __construct(
         private readonly ConfiguratorInterface $config,
     ) {}
