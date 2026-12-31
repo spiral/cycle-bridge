@@ -26,6 +26,10 @@ final class ListenerEntityLocator implements EntityLocatorInterface, Tokenizatio
         private readonly ReaderInterface $reader,
     ) {}
 
+    /**
+     * @param \ReflectionClass<*> $class
+     */
+    #[\Override]
     public function listen(\ReflectionClass $class): void
     {
         try {
@@ -40,11 +44,13 @@ final class ListenerEntityLocator implements EntityLocatorInterface, Tokenizatio
         }
     }
 
+    #[\Override]
     public function finalize(): void
     {
         $this->collected = true;
     }
 
+    #[\Override]
     public function getEntities(): array
     {
         if (!$this->collected) {

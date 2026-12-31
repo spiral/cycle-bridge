@@ -26,6 +26,10 @@ final class ListenerEmbeddingsLocator implements EmbeddingLocatorInterface, Toke
         private readonly ReaderInterface $reader,
     ) {}
 
+    /**
+     * @param \ReflectionClass<*> $class
+     */
+    #[\Override]
     public function listen(\ReflectionClass $class): void
     {
         try {
@@ -39,11 +43,13 @@ final class ListenerEmbeddingsLocator implements EmbeddingLocatorInterface, Toke
         }
     }
 
+    #[\Override]
     public function finalize(): void
     {
         $this->collected = true;
     }
 
+    #[\Override]
     public function getEmbeddings(): array
     {
         if (!$this->collected) {

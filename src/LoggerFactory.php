@@ -17,6 +17,9 @@ final class LoggerFactory implements LoggerFactoryInterface
 {
     private array $config;
 
+    /**
+     * @param ConfigsInterface<*> $configs
+     */
     public function __construct(
         private readonly ContainerInterface $container,
         ConfigsInterface $configs,
@@ -24,6 +27,7 @@ final class LoggerFactory implements LoggerFactoryInterface
         $this->config = $configs->getConfig('database')['logger'] ?? [];
     }
 
+    #[\Override]
     public function getLogger(?DriverInterface $driver = null): LoggerInterface
     {
         if (! $this->container->has(LogsInterface::class)) {
