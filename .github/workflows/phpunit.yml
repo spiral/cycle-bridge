@@ -6,11 +6,19 @@ on:
 
 name: phpunit
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.head_ref || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   phpunit:
     uses: spiral/gh-actions/.github/workflows/phpunit.yml@master
     with:
       os: >-
         ['ubuntu-latest']
+      php: '["8.1","8.2","8.3","8.4","8.5","8.6"]'
       stability: >-
         ['prefer-lowest', 'prefer-stable']
