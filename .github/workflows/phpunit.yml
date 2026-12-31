@@ -19,6 +19,7 @@ jobs:
     with:
       os: >-
         ['ubuntu-latest']
-      php: '["8.1","8.2","8.3","8.4","8.5","8.6"]'
+      # PHP 8.6 waits for laminas/laminas-hydrator (via spiral-packages/database-seeder) to support it.
+      php: '["8.1","8.2","8.3","8.4","8.5"]'
       stability: >-
         ['prefer-lowest', 'prefer-stable']
