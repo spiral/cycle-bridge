@@ -41,6 +41,9 @@ final class CycleOrmBootloader extends Bootloader
         BulkLoaderInterface::class => [self::class, 'bulkLoader'],
     ];
 
+    /**
+     * @param ConfiguratorInterface<*> $config
+     */
     public function __construct(
         private readonly ConfiguratorInterface $config,
         private readonly EnvironmentInterface $env,

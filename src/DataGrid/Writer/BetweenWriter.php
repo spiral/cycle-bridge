@@ -20,6 +20,7 @@ class BetweenWriter implements WriterInterface
         $this->asOriginal = $asOriginal;
     }
 
+    #[\Override]
     public function write(mixed $source, SpecificationInterface $specification, Compiler $compiler): mixed
     {
         if ($specification instanceof Filter\Between || $specification instanceof Filter\ValueBetween) {

@@ -15,6 +15,7 @@ class AnnotatedDeclaration extends AbstractEntityDeclaration
 {
     public const TYPE = 'entity';
 
+    #[\Override]
     public function addField(string $name, string $accessibility, string $type): Property
     {
         $property = parent::addField($name, $accessibility, $type);
@@ -23,6 +24,7 @@ class AnnotatedDeclaration extends AbstractEntityDeclaration
         return $property;
     }
 
+    #[\Override]
     public function declareSchema(): void
     {
         $entities = [];
@@ -36,6 +38,7 @@ class AnnotatedDeclaration extends AbstractEntityDeclaration
         $this->class->addAttribute(Entity::class, $entities);
     }
 
+    #[\Override]
     public function declare(): void
     {
         $this->namespace->addUse(Column::class);

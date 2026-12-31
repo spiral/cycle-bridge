@@ -20,6 +20,7 @@ final class RepositoryInjector implements InjectorInterface
         private readonly ORMInterface $orm,
     ) {}
 
+    #[\Override]
     public function createInjection(\ReflectionClass $class, ?string $context = null): RepositoryInterface
     {
         $schema = $this->orm->getSchema();

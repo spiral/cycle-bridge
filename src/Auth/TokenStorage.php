@@ -20,6 +20,7 @@ final class TokenStorage implements TokenStorageInterface
         private readonly EntityManagerInterface $em,
     ) {}
 
+    #[\Override]
     public function load(string $id): ?TokenInterface
     {
         if (!\str_contains($id, ':')) {
@@ -48,6 +49,7 @@ final class TokenStorage implements TokenStorageInterface
         return $token;
     }
 
+    #[\Override]
     public function create(array $payload, ?\DateTimeInterface $expiresAt = null): TokenInterface
     {
         try {
@@ -68,6 +70,7 @@ final class TokenStorage implements TokenStorageInterface
         }
     }
 
+    #[\Override]
     public function delete(TokenInterface $token): void
     {
         try {

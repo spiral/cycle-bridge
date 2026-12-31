@@ -25,6 +25,7 @@ final class EntityCaster implements CasterInterface
         protected readonly ExceptionReporterInterface $reporter,
     ) {}
 
+    #[\Override]
     public function supports(\ReflectionNamedType $type): bool
     {
         if ($type->isBuiltin()) {
@@ -34,6 +35,7 @@ final class EntityCaster implements CasterInterface
         return $this->getOrm()->getSchema()->defines($type->getName());
     }
 
+    #[\Override]
     public function setValue(FilterInterface $filter, \ReflectionProperty $property, mixed $value): void
     {
         try {
