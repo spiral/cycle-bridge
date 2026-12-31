@@ -481,7 +481,7 @@
       <code><![CDATA[static::ARRAY_OPERATORS[\get_class($filter)]]]></code>
       <code><![CDATA[static::COMPARE_OPERATORS[\get_class($filter)]]]></code>
       <code><![CDATA[static::SORTER_DIRECTIONS[\get_class($sorter)]]]></code>
-      <code><![CDATA[static::SORTER_DIRECTIONS[\get_class($sorter)]]]></code>
+      <code><![CDATA[static::SORTER_DIRECTIONS[\get_class($sorter->getSorter())]]]></code>
     </MixedArrayAccess>
     <MixedAssignment>
       <code><![CDATA[$direction]]></code>
