@@ -147,7 +147,7 @@ class QueryWriter implements WriterInterface
         }
 
         if ($sorter instanceof InjectionSorter) {
-            $direction = static::SORTER_DIRECTIONS[\get_class($sorter)] ?? 'ASC';
+            $direction = static::SORTER_DIRECTIONS[\get_class($sorter->getSorter())] ?? 'ASC';
             foreach ($sorter->getInjections() as $injection) {
                 $source = $source->orderBy($injection, $direction);
             }

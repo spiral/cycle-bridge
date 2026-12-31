@@ -1,9 +1,19 @@
 {
-    "$schema": "vendor/infection/infection/resources/schema.json",
+    "$schema": "vendor-bin/infection/vendor/infection/infection/resources/schema.json",
     "source": {
         "directories": [
             "src"
         ]
+    },
+    "testFramework": "phpunit",
+    "tmpDir": "runtime",
+    "timeout": 30,
+    "logs": {
+        "text": "runtime/infection.log",
+        "github": true,
+        "stryker": {
+            "report": "2.x"
+        }
     },
     "mutators": {
         "@default": true
