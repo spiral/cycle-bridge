@@ -101,15 +101,15 @@
         "test": "phpunit --color=always",
         "infect": [
             "@putenv XDEBUG_MODE=coverage",
-            "infection --threads=max --min-msi=0 --min-covered-msi=0"
+            "infection --threads=max --min-msi=85 --min-covered-msi=85"
         ],
         "infect:ci": [
             "@putenv XDEBUG_MODE=coverage",
-            "infection --ansi --threads=max --logger-github --show-mutations=0 --min-msi=0 --min-covered-msi=0"
+            "infection --ansi --threads=max --logger-github --show-mutations=0 --min-msi=85 --min-covered-msi=85"
         ],
         "infect:ci-diff": [
             "@putenv XDEBUG_MODE=coverage",
-            "infection --ansi --threads=max --logger-github --show-mutations=0 --min-msi=0 --min-covered-msi=0 --git-diff-lines --ignore-msi-with-no-mutations"
+            "infection --ansi --threads=max --logger-github --show-mutations=0 --min-msi=85 --min-covered-msi=85 --git-diff-lines --ignore-msi-with-no-mutations"
         ]
     }
 }
