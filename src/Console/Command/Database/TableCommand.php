@@ -38,7 +38,7 @@ final class TableCommand extends Command
 
         if (! $schema->exists()) {
             throw new DBALException(
-                "Table {$database->getName()}.{$this->argument('table')} does not exists.",
+                "Table {$database->getName()}." . (string) $this->argument('table') . ' does not exists.',
             );
         }
 
@@ -192,7 +192,7 @@ final class TableCommand extends Command
     {
         $abstractType = $column->getAbstractType();
 
-        if (\in_array($abstractType, ['primary', 'bigPrimary'])) {
+        if (\in_array($abstractType, ['primary', 'bigPrimary'], true)) {
             $abstractType = "<fg=magenta>{$abstractType}</fg=magenta>";
         }
 

@@ -16,6 +16,8 @@ class MigrationDeclaration extends AbstractDeclaration
 
     /**
      * Declare table creation with specific set of columns
+     *
+     * @param array<string, string> $columns Column name => abstract type
      */
     public function declareCreation(string $table, array $columns): void
     {
@@ -30,6 +32,7 @@ class MigrationDeclaration extends AbstractDeclaration
         $this->class->getMethod('down')->addBody("\$this->table('{$table}')->drop();");
     }
 
+    #[\Override]
     public function declare(): void
     {
         $this->namespace->addUse(Migration::class);

@@ -54,6 +54,7 @@ abstract class AbstractCommand extends Command
         return true;
     }
 
+    #[\Override]
     protected function defineOptions(): array
     {
         return \array_merge(

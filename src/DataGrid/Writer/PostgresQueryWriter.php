@@ -18,6 +18,7 @@ use Spiral\DataGrid\WriterInterface;
  */
 class PostgresQueryWriter implements WriterInterface
 {
+    #[\Override]
     public function write(mixed $source, SpecificationInterface $specification, Compiler $compiler): mixed
     {
         if (!$this->targetAcceptable($source)) {
