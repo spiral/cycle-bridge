@@ -216,6 +216,32 @@ class WriteSorterTest extends BaseTest
         );
     }
 
+    public function testFragmentInjectionDesc(): void
+    {
+        $select = $this->compile(
+            $this->initQuery(),
+            new FragmentInjectionSorter(new Sorter\DescSorter("json_field->>'date'")),
+        );
+
+        $this->assertEqualSQL(
+            "SELECT * FROM \"users\" ORDER BY json_field->>'date' DESC",
+            $select,
+        );
+    }
+
+    public function testExpressionInjectionDesc(): void
+    {
+        $select = $this->compile(
+            $this->initQuery(),
+            new ExpressionInjectionSorter(new Sorter\DescSorter('date(created)')),
+        );
+
+        $this->assertEqualSQL(
+            'SELECT * FROM "users" ORDER BY date("created") DESC',
+            $select,
+        );
+    }
+
     public function binarySortProvider(): array
     {
         return [
