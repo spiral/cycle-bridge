@@ -53,6 +53,7 @@ abstract class InjectionSorter extends AbstractSorter
         return $this->expression;
     }
 
+    #[\Override]
     public function getValue(): string
     {
         return $this->expression->getValue();
