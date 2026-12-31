@@ -59,8 +59,6 @@ class EntityChecker extends AbstractChecker implements SingletonInterface
                 \sprintf('The `%s` repository doesn\'t support the multiple validation.', $repository::class),
             );
         }
-        \assert($field !== null);
-
         if (!$ignoreCase) {
             if (!$multiple) {
                 return $repository->findOne([$field => $value]) !== null;
@@ -152,6 +150,10 @@ class EntityChecker extends AbstractChecker implements SingletonInterface
         return true;
     }
 
+    /**
+     * @param Select<*> $select
+     * @return Select<*>
+     */
     private function whereCaseInsensitive(Select $select, string $field, mixed $value, bool $multiple): Select
     {
         $queryBuilder = $select->getBuilder();

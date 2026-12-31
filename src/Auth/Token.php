@@ -54,6 +54,7 @@ class Token implements TokenInterface
         $this->secretValue = $value;
     }
 
+    #[\Override]
     public function getID(): string
     {
         return \sprintf('%s:%s', $this->id, $this->secretValue);
@@ -69,11 +70,13 @@ class Token implements TokenInterface
         return $this->createdAt;
     }
 
+    #[\Override]
     public function getExpiresAt(): ?\DateTimeInterface
     {
         return $this->expiresAt;
     }
 
+    #[\Override]
     public function getPayload(): array
     {
         if (\is_array($this->normalizedPayload)) {

@@ -45,6 +45,7 @@ abstract class InjectionFilter implements FilterInterface
         return new $injector($this->expression->getExpression());
     }
 
+    #[\Override]
     public function withValue($value): ?SpecificationInterface
     {
         $filter = clone $this;
@@ -53,6 +54,7 @@ abstract class InjectionFilter implements FilterInterface
         return $filter->expression === null ? null : $filter;
     }
 
+    #[\Override]
     public function getValue(): mixed
     {
         return $this->expression->getValue();

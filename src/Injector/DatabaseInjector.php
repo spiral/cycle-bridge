@@ -18,6 +18,7 @@ final class DatabaseInjector implements InjectorInterface
         private readonly DatabaseManager $dm,
     ) {}
 
+    #[\Override]
     public function createInjection(\ReflectionClass $class, ?string $context = null): DatabaseInterface
     {
         // if context is empty default database will be returned
