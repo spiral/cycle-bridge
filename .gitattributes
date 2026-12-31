@@ -5,3 +5,5 @@
 /*.lock  export-ignore
 /*.dist  export-ignore
 /*.php   export-ignore
+/infection.json export-ignore
+/vendor-bin    export-ignore
