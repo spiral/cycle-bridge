@@ -39,7 +39,7 @@ jobs:
         with:
           dependency-versions: highest
 
-      # Infection needs PHP 8.3+ while the package supports 8.1, so it lives in
+      # Infection needs PHP 8.3+ while the package supports 8.2, so it lives in
       # vendor-bin/infection (bamarni/composer-bin-plugin), not in the root require-dev.
       - name: Install Infection
         run: composer bin infection install --no-interaction --no-progress

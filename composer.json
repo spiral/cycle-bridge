@@ -40,7 +40,7 @@
         }
     ],
     "require": {
-        "php": ">=8.1",
+        "php": ">=8.2",
         "cycle/annotated": "^4.4.0",
         "cycle/migrations": "^4.2.6",
         "cycle/orm": "^2.12.0",
