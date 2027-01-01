@@ -10,6 +10,8 @@ use Spiral\Boot\MemoryInterface;
 use Spiral\Cycle\Config\CycleConfig;
 use Spiral\Testing\Attribute\Env;
 use Spiral\Tests\ConsoleTest;
+use Testo\Assert;
+use Testo\Test;
 
 final class SyncCommandTest extends ConsoleTest
 {
@@ -18,29 +20,31 @@ final class SyncCommandTest extends ConsoleTest
     ];
 
     #[Env('SAFE_MIGRATIONS', 'false')]
+    #[Test]
     public function testUnsafeSync(): void
     {
         $output = $this->runCommand('cycle:sync', [
             '--no-interaction' => true,
         ]);
 
-        $this->assertStringContainsString('This operation is not recommended for production environment.', $output);
-        $this->assertStringContainsString('Cancelling operation...', $output);
+        Assert::string($output)->contains('This operation is not recommended for production environment.')->contains('Cancelling operation...');
     }
 
     #[Env('SAFE_MIGRATIONS', 'true')]
+    #[Test]
     public function testSync(): void
     {
         $output = $this->runCommand('cycle:sync');
-        $this->assertStringContainsString('default.users', $output);
+        Assert::string($output)->contains('default.users');
 
         $u = new User('Antony');
         $this->getEntityManager()->persist($u)->run();
 
-        $this->assertSame(1, $u->id);
+        Assert::same($u->id, 1);
     }
 
     #[Env('SAFE_MIGRATIONS', 'true')]
+    #[Test]
     public function testSyncDebug(): void
     {
         $this->assertConsoleCommandOutputContainsStrings('cycle:sync', ['-vvv'], [
@@ -53,10 +57,11 @@ final class SyncCommandTest extends ConsoleTest
         $u = new User('Antony');
         $this->getEntityManager()->persist($u)->run();
 
-        $this->assertSame(1, $u->id);
+        Assert::same($u->id, 1);
     }
 
     #[Env('SAFE_MIGRATIONS', 'true')]
+    #[Test]
     public function testSchemaDefaultsShouldBePassedToCompiler(): void
     {
         $config['schema']['defaults'][SchemaInterface::TYPECAST_HANDLER][] = 'foo';
@@ -80,6 +85,6 @@ final class SyncCommandTest extends ConsoleTest
 
         $this->runCommand('cycle:sync');
 
-        $this->assertSame(['foo'], $memory->loadData('cycle')['role'][SchemaInterface::TYPECAST_HANDLER]);
+        Assert::same($memory->loadData('cycle')['role'][SchemaInterface::TYPECAST_HANDLER], ['foo']);
     }
 }

@@ -5,7 +5,7 @@
             "src"
         ]
     },
-    "testFramework": "phpunit",
+    "testFramework": "testo",
     "tmpDir": "runtime",
     "timeout": 30,
     "logs": {

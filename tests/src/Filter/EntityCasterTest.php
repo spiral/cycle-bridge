@@ -11,9 +11,14 @@ use Spiral\Cycle\Filter\EntityCaster;
 use Spiral\Exceptions\ExceptionReporterInterface;
 use Spiral\Filters\Exception\SetterException;
 use Spiral\Tests\DatabaseTest;
+use Testo\Assert;
+use Testo\Expect;
+use Testo\Lifecycle\BeforeTest;
+use Testo\Test;
 
 final class EntityCasterTest extends DatabaseTest
 {
+    #[Test]
     public function testExistsRole(): void
     {
         $filter = new \ReflectionClass(RoleFilter::class);
@@ -28,18 +33,18 @@ final class EntityCasterTest extends DatabaseTest
 
         $property = $filter->getProperty('role');
 
-        $this->assertTrue($caster->supports($property->getType()));
+        Assert::true($caster->supports($property->getType()));
 
         $caster->setValue($obj = $filter->newInstance(), $property, $role->id);
 
-        $this->assertSame($role->name, $obj->role->name);
-        $this->assertSame($role->id, $obj->role->id);
+        Assert::same($obj->role->name, $role->name);
+        Assert::same($obj->role->id, $role->id);
     }
 
+    #[Test]
     public function testNonExistRole(): void
     {
-        $this->expectException(SetterException::class);
-        $this->expectExceptionMessage('Unable to find entity `role` by primary key "1"');
+        Expect::exception(SetterException::class)->withMessageContaining('Unable to find entity `role` by primary key "1"');
 
         $filter = new \ReflectionClass(RoleFilter::class);
 
@@ -50,11 +55,12 @@ final class EntityCasterTest extends DatabaseTest
 
         $property = $filter->getProperty('role');
 
-        $this->assertTrue($caster->supports($property->getType()));
+        Assert::true($caster->supports($property->getType()));
 
         $caster->setValue($obj = $filter->newInstance(), $property, 1);
     }
 
+    #[Test]
     public function testNonExistNullableRole(): void
     {
         $filter = new \ReflectionClass(RoleFilter::class);
@@ -66,13 +72,14 @@ final class EntityCasterTest extends DatabaseTest
 
         $property = $filter->getProperty('nullableRole');
 
-        $this->assertTrue($caster->supports($property->getType()));
+        Assert::true($caster->supports($property->getType()));
 
         $caster->setValue($obj = $filter->newInstance(), $property, 1);
 
-        $this->assertNull($obj->nullableRole);
+        Assert::null($obj->nullableRole);
     }
 
+    #[BeforeTest]
     protected function setUp(): void
     {
         parent::setUp();

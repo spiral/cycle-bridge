@@ -8,9 +8,13 @@ use Spiral\Cycle\DataGrid\Specification\Sorter\ExpressionInjectionSorter;
 use Spiral\Cycle\DataGrid\Specification\Sorter\FragmentInjectionSorter;
 use Spiral\DataGrid\Specification\Sorter;
 use Spiral\Tests\DataGrid\BaseTest;
+use Testo\Assert;
+use Testo\Data\DataProvider;
+use Testo\Test;
 
-class WriteSorterTest extends BaseTest
+final class WriteSorterTest extends BaseTest
 {
+    #[Test]
     public function testSort(): void
     {
         $select = $this->compile(
@@ -24,6 +28,7 @@ class WriteSorterTest extends BaseTest
         );
     }
 
+    #[Test]
     public function testExpressionSort(): void
     {
         $select = $this->compile(
@@ -37,6 +42,7 @@ class WriteSorterTest extends BaseTest
         );
     }
 
+    #[Test]
     public function testSortDesc(): void
     {
         $select = $this->compile(
@@ -50,6 +56,7 @@ class WriteSorterTest extends BaseTest
         );
     }
 
+    #[Test]
     public function testSortMultiple(): void
     {
         $select = $this->compile(
@@ -65,6 +72,7 @@ class WriteSorterTest extends BaseTest
         );
     }
 
+    #[Test]
     public function testUnary(): void
     {
         $unary = new Sorter\SorterSet(
@@ -94,10 +102,11 @@ class WriteSorterTest extends BaseTest
     }
 
     /**
-     * @dataProvider binarySortProvider
      * @param  mixed  $direction
      * @param  mixed|null  $resultDirection
      */
+    #[Test]
+    #[DataProvider('binarySortProvider')]
     public function testBinary($direction, $resultDirection = null): void
     {
         $sorter = new Sorter\DirectionalSorter(
@@ -112,7 +121,7 @@ class WriteSorterTest extends BaseTest
         );
 
         if ($resultDirection === null) {
-            $this->assertNull($sorter->withDirection($direction));
+            Assert::null($sorter->withDirection($direction));
         } else {
             $select = $this->compile(
                 $this->initQuery(),
@@ -130,6 +139,7 @@ class WriteSorterTest extends BaseTest
         }
     }
 
+    #[Test]
     public function testMixedBinary(): void
     {
         $sorter = new Sorter\DirectionalSorter(
@@ -163,16 +173,17 @@ class WriteSorterTest extends BaseTest
     }
 
     /**
-     * @dataProvider binarySortProvider
      * @param  mixed  $direction
      * @param  mixed|null  $resultDirection
      */
+    #[Test]
+    #[DataProvider('binarySortProvider')]
     public function testSortBinary($direction, $resultDirection = null): void
     {
         $sorter = new Sorter\Sorter('balance', 'credits');
 
         if ($resultDirection === null) {
-            $this->assertNull($sorter->withDirection($direction));
+            Assert::null($sorter->withDirection($direction));
         } else {
             $select = $this->compile(
                 $this->initQuery(),
@@ -190,6 +201,7 @@ class WriteSorterTest extends BaseTest
         }
     }
 
+    #[Test]
     public function testFragmentInjection(): void
     {
         $select = $this->compile(
@@ -203,6 +215,7 @@ class WriteSorterTest extends BaseTest
         );
     }
 
+    #[Test]
     public function testExpressionInjection(): void
     {
         $select = $this->compile(
@@ -216,6 +229,7 @@ class WriteSorterTest extends BaseTest
         );
     }
 
+    #[Test]
     public function testFragmentInjectionDesc(): void
     {
         $select = $this->compile(
@@ -229,6 +243,7 @@ class WriteSorterTest extends BaseTest
         );
     }
 
+    #[Test]
     public function testExpressionInjectionDesc(): void
     {
         $select = $this->compile(

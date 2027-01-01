@@ -12,12 +12,16 @@ use Psr\Log\NullLogger;
 use Spiral\Core\ConfigsInterface;
 use Spiral\Cycle\LoggerFactory;
 use Spiral\Logger\LogsInterface;
+use Testo\Assert;
+use Testo\Lifecycle\BeforeTest;
+use Testo\Test;
 
 final class LoggerFactoryTest extends BaseTest
 {
     protected ConfigsInterface $config;
     private LogsInterface $logger;
 
+    #[Test]
     public function testIfLogsInterfaceIsNotRegisteredNullLoggerShouldBeUsed(): void
     {
         $this->getContainer()->removeBinding(LogsInterface::class);
@@ -27,9 +31,10 @@ final class LoggerFactoryTest extends BaseTest
 
         $driver = m::mock(DriverInterface::class);
 
-        $this->assertInstanceOf(NullLogger::class, $factory->getLogger($driver));
+        Assert::instanceOf($factory->getLogger($driver), NullLogger::class);
     }
 
+    #[Test]
     public function testGetsChannelByDriverName(): void
     {
         $driver = m::mock(DriverInterface::class, NamedInterface::class);
@@ -51,9 +56,10 @@ final class LoggerFactoryTest extends BaseTest
             ->andReturn($logger = new NullLogger());
 
         $factory = new LoggerFactory($this->getContainer(), $this->config);
-        $this->assertSame($logger, $factory->getLogger($driver));
+        Assert::same($factory->getLogger($driver), $logger);
     }
 
+    #[Test]
     public function testGetsChannelByDriverClass(): void
     {
         $driver = m::mock(DriverInterface::class, NamedInterface::class);
@@ -75,9 +81,10 @@ final class LoggerFactoryTest extends BaseTest
             ->andReturn($logger = new NullLogger());
 
         $factory = new LoggerFactory($this->getContainer(), $this->config);
-        $this->assertSame($logger, $factory->getLogger($driver));
+        Assert::same($factory->getLogger($driver), $logger);
     }
 
+    #[Test]
     public function testGetsDefaultChannel(): void
     {
         $driver = m::mock(DriverInterface::class, NamedInterface::class);
@@ -99,9 +106,10 @@ final class LoggerFactoryTest extends BaseTest
             ->andReturn($logger = new NullLogger());
 
         $factory = new LoggerFactory($this->getContainer(), $this->config);
-        $this->assertSame($logger, $factory->getLogger($driver));
+        Assert::same($factory->getLogger($driver), $logger);
     }
 
+    #[Test]
     public function testGetsDriverClassChannel(): void
     {
         $driver = m::mock(DriverInterface::class, NamedInterface::class);
@@ -123,9 +131,10 @@ final class LoggerFactoryTest extends BaseTest
             ->andReturn($logger = new NullLogger());
 
         $factory = new LoggerFactory($this->getContainer(), $this->config);
-        $this->assertSame($logger, $factory->getLogger($driver));
+        Assert::same($factory->getLogger($driver), $logger);
     }
 
+    #[BeforeTest]
     protected function setUp(): void
     {
         parent::setUp();

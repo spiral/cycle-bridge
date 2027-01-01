@@ -6,13 +6,16 @@ namespace Spiral\Tests\Annotated\Locator;
 
 use Cycle\Annotated\Exception\AnnotationException;
 use Cycle\Annotated\Locator\Entity;
-use PHPUnit\Framework\TestCase;
 use Spiral\App\Entities\User;
 use Spiral\App\Repositories\UserRepository;
 use Spiral\Attributes\AttributeReader;
 use Spiral\Cycle\Annotated\Locator\ListenerEntityLocator;
+use Testo\Assert;
+use Testo\Expect;
+use Testo\Test;
 
-final class ListenerEntityLocatorTest extends TestCase
+#[Test]
+final class ListenerEntityLocatorTest
 {
     public function testListen(): void
     {
@@ -20,15 +23,12 @@ final class ListenerEntityLocatorTest extends TestCase
         $locator->listen(new \ReflectionClass(User::class));
         $locator->finalize();
 
-        $this->assertEquals(
-            [
-                new Entity(
-                    new \Cycle\Annotated\Annotation\Entity(repository: UserRepository::class),
-                    new \ReflectionClass(User::class),
-                ),
-            ],
-            $locator->getEntities(),
-        );
+        Assert::equals($locator->getEntities(), [
+            new Entity(
+                new \Cycle\Annotated\Annotation\Entity(repository: UserRepository::class),
+                new \ReflectionClass(User::class),
+            ),
+        ]);
     }
 
     public function testListenWithoutAttribute(): void
@@ -37,15 +37,12 @@ final class ListenerEntityLocatorTest extends TestCase
         $locator->listen(new \ReflectionClass(\stdClass::class));
         $locator->finalize();
 
-        $this->assertSame([], $locator->getEntities());
+        Assert::same($locator->getEntities(), []);
     }
 
     public function testGetEntitiesWithoutFinalize(): void
     {
-        $this->expectException(AnnotationException::class);
-        $this->expectExceptionMessage(
-            \sprintf('Tokenizer did not finalize %s listener.', ListenerEntityLocator::class),
-        );
+        Expect::exception(AnnotationException::class)->withMessageContaining(\sprintf('Tokenizer did not finalize %s listener.', ListenerEntityLocator::class));
 
         $locator = new ListenerEntityLocator(new AttributeReader());
         $locator->getEntities();

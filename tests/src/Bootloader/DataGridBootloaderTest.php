@@ -8,32 +8,30 @@ use Spiral\DataGrid\Compiler;
 use Spiral\DataGrid\WriterInterface;
 use Spiral\Tests\BaseTest;
 use Spiral\Tests\ConfigAttribute;
+use Testo\Assert;
+use Testo\Test;
 
 final class DataGridBootloaderTest extends BaseTest
 {
+    #[Test]
     public function testGetsCompilerWithDefaultWriters(): void
     {
-        $this->assertInstanceOf(
-            Compiler::class,
-            $compiler = $this->getContainer()->get(Compiler::class),
-        );
+        Assert::instanceOf($compiler = $this->getContainer()->get(Compiler::class), Compiler::class);
 
         $writers = $this->accessProtected($compiler, 'writers');
 
-        $this->assertCount(2, $writers);
-        $this->assertContainsOnlyInstancesOf(WriterInterface::class, $writers);
+        Assert::count($writers, 2);
+        Assert::iterable($writers)->allInstanceOf(WriterInterface::class);
     }
 
     #[ConfigAttribute(path: 'dataGrid.writers', value: [])]
+    #[Test]
     public function testGetsCompilerWithWritersFromConfig(): void
     {
-        $this->assertInstanceOf(
-            Compiler::class,
-            $compiler = $this->getContainer()->get(Compiler::class),
-        );
+        Assert::instanceOf($compiler = $this->getContainer()->get(Compiler::class), Compiler::class);
 
         $writers = $this->accessProtected($compiler, 'writers');
 
-        $this->assertCount(0, $writers);
+        Assert::count($writers, 0);
     }
 }

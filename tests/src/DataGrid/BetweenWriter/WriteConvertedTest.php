@@ -12,9 +12,11 @@ use Spiral\DataGrid\Specification\Filter;
 use Spiral\DataGrid\Specification\Value\StringValue;
 use Spiral\DataGrid\SpecificationInterface;
 use Spiral\Tests\DataGrid\BaseTest;
+use Testo\Test;
 
-class WriteConvertedTest extends BaseTest
+final class WriteConvertedTest extends BaseTest
 {
+    #[Test]
     public function testBetween(): void
     {
         $select = $this->compile(
@@ -37,6 +39,7 @@ class WriteConvertedTest extends BaseTest
         );
     }
 
+    #[Test]
     public function testExpressionBetween(): void
     {
         $select = $this->compile(
@@ -50,6 +53,7 @@ class WriteConvertedTest extends BaseTest
         );
     }
 
+    #[Test]
     public function testValueBetween(): void
     {
         $select = $this->compile(

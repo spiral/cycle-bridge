@@ -4,11 +4,16 @@ declare(strict_types=1);
 
 namespace Spiral\Tests\Console\Command\CycleOrm;
 
+use Cycle\ORM\Parser\Typecast;
 use Cycle\ORM\SchemaInterface;
 use Spiral\Console\Console;
 use Spiral\Tests\ConfigAttribute;
 use Spiral\Tests\ConsoleTest;
 use Symfony\Component\Console\Output\BufferedOutput;
+use Testo\Assert;
+use Testo\Data\DataProvider;
+use Testo\Expect;
+use Testo\Test;
 
 final class RenderCommandTest extends ConsoleTest
 {
@@ -26,6 +31,7 @@ final class RenderCommandTest extends ConsoleTest
         ];
     }
 
+    #[Test]
     public function testRenderInMermaidFormat(): void
     {
         $this->assertConsoleCommandOutputContainsStrings('cycle:render', ['--format' => 'mermaid'], [
@@ -37,6 +43,7 @@ final class RenderCommandTest extends ConsoleTest
         ]);
     }
 
+    #[Test]
     public function testRenderInPHPFormat(): void
     {
         $this->assertConsoleCommandOutputContainsStrings('cycle:render', ['--format' => 'php'], [
@@ -53,10 +60,11 @@ final class RenderCommandTest extends ConsoleTest
         SchemaInterface::REPOSITORY => 'custom_repository',
         SchemaInterface::SCOPE => 'custom_scope',
         SchemaInterface::TYPECAST_HANDLER => [
-            \Cycle\ORM\Parser\Typecast::class,
+            Typecast::class,
             'custom_typecast_handler',
         ],
     ])]
+    #[Test]
     public function testRenderInColorFormat(): void
     {
         $this->assertConsoleCommandOutputContainsStrings('cycle:render', ['--format' => 'color'], [
@@ -66,10 +74,10 @@ final class RenderCommandTest extends ConsoleTest
         ]);
     }
 
+    #[Test]
     public function testRenderInInvalidFormat(): void
     {
-        $this->expectException(\InvalidArgumentException::class);
-        $this->expectExceptionMessage("Format `unknown` isn't supported.");
+        Expect::exception(\InvalidArgumentException::class)->withMessageContaining("Format `unknown` isn't supported.");
 
         $this->assertConsoleCommandOutputContainsStrings('cycle:render', ['--format' => 'unknown']);
     }
@@ -79,10 +87,11 @@ final class RenderCommandTest extends ConsoleTest
         SchemaInterface::REPOSITORY => 'custom_repository',
         SchemaInterface::SCOPE => 'custom_scope',
         SchemaInterface::TYPECAST_HANDLER => [
-            \Cycle\ORM\Parser\Typecast::class,
+            Typecast::class,
             'custom_typecast_handler',
         ],
     ])]
+    #[Test]
     public function testRedefineSchemaDefaults(): void
     {
         $this->assertConsoleCommandOutputContainsStrings('cycle:render', ['--format' => 'plain'], [
@@ -94,9 +103,8 @@ final class RenderCommandTest extends ConsoleTest
         ]);
     }
 
-    /**
-     * @dataProvider fileFormatsProvider
-     */
+    #[Test]
+    #[DataProvider('fileFormatsProvider')]
     public function testWritesSchemaToFileForAllFormats(
         string $format,
         bool $expectAnsi,
@@ -112,34 +120,35 @@ final class RenderCommandTest extends ConsoleTest
             ['Schema successfully written to'],
         );
 
-        $this->assertFileExists($out);
+        Assert::true(\file_exists($out));
         $content = \file_get_contents($out);
-        $this->assertIsString($content);
-        $this->assertGreaterThan(0, \strlen($content));
+        Assert::string($content);
+        Assert::numeric(\strlen($content))->greaterThan(0);
 
         // ANSI detection (color)
         $hasAnsi = (bool) \preg_match('/\x1B\[[0-9;]*m/', $content);
-        $this->assertSame($expectAnsi, $hasAnsi, "ANSI expectation failed for format={$format}");
+        Assert::same($hasAnsi, $expectAnsi, "ANSI expectation failed for format={$format}");
 
         // Mermaid detection (line starts with known diagram markers)
         $hasMermaid = (bool) \preg_match('/^(graph|classDiagram|erDiagram)\b/m', $content);
-        $this->assertSame($expectMermaid, $hasMermaid, "Mermaid expectation failed for format={$format}");
+        Assert::same($hasMermaid, $expectMermaid, "Mermaid expectation failed for format={$format}");
 
         // PHP detection (file starts with `<?php`)
         $hasPhp = (bool) \preg_match('/^\s*<\?php\b/m', $content);
-        $this->assertSame($expectPhp, $hasPhp, "PHP expectation failed for format={$format}");
+        Assert::same($hasPhp, $expectPhp, "PHP expectation failed for format={$format}");
 
         if ($expectPhp) {
             $schema = require $out;
-            $this->assertIsArray($schema);
-            $this->assertNotEmpty($schema);
+            Assert::array($schema);
+            Assert::notBlank($schema);
         } else {
-            $this->assertDoesNotMatchRegularExpression('/^\s*<\?php\b/m', $content);
+            Assert::string($content)->notMatchesRegex('/^\s*<\?php\b/m');
         }
 
         @\unlink($out);
     }
 
+    #[Test]
     public function testOverwriteOldFile(): void
     {
         $out = \sys_get_temp_dir() . '/schema_' . \bin2hex(\random_bytes(4)) . '.php';
@@ -152,12 +161,13 @@ final class RenderCommandTest extends ConsoleTest
         );
 
         $schema = require $out;
-        $this->assertIsArray($schema);
-        $this->assertArrayNotHasKey('_touched', $schema);
+        Assert::array($schema);
+        Assert::array($schema)->doesNotHaveKeys('_touched');
 
         @\unlink($out);
     }
 
+    #[Test]
     public function testRolesFilterSubset(): void
     {
         $out = \sys_get_temp_dir() . '/schema_' . \bin2hex(\random_bytes(4)) . '.php';
@@ -172,15 +182,16 @@ final class RenderCommandTest extends ConsoleTest
         );
 
         $schema = require $out;
-        $this->assertIsArray($schema);
+        Assert::array($schema);
 
         foreach (\array_keys($schema) as $key) {
-            $this->assertContains($key, $requested);
+            Assert::contains($requested, $key);
         }
 
         @\unlink($out);
     }
 
+    #[Test]
     public function testWarnOnUnknownRolesButProceed(): void
     {
         $out = \sys_get_temp_dir() . '/schema_' . \bin2hex(\random_bytes(4)) . '.php';
@@ -201,13 +212,13 @@ final class RenderCommandTest extends ConsoleTest
         );
 
         $schema = require $out;
-        $this->assertIsArray($schema);
-        $this->assertArrayHasKey('user', $schema);
-        $this->assertArrayNotHasKey('does_not_exist', $schema);
+        Assert::array($schema);
+        Assert::array($schema)->hasKeys('user')->doesNotHaveKeys('does_not_exist');
 
         @\unlink($out);
     }
 
+    #[Test]
     public function testAllUnknownRolesBehavior(): void
     {
         $out = \sys_get_temp_dir() . '/schema_' . \bin2hex(\random_bytes(4)) . '.php';
@@ -221,7 +232,7 @@ final class RenderCommandTest extends ConsoleTest
             ],
         );
 
-        $this->assertFileDoesNotExist($out);
+        Assert::false(\file_exists($out));
 
         $this->assertConsoleCommandOutputContainsStrings(
             'cycle:render',
@@ -232,6 +243,7 @@ final class RenderCommandTest extends ConsoleTest
         );
     }
 
+    #[Test]
     public function testRolesFilterWorksForPlainStdout(): void
     {
         /** @var Console $console */
@@ -243,9 +255,6 @@ final class RenderCommandTest extends ConsoleTest
 
         $display = $out->fetch();
 
-        $this->assertStringContainsString('classDiagram', $display);
-        $this->assertStringContainsString('class role', $display);
-        $this->assertStringNotContainsString('class user', $display);
-        $this->assertStringNotContainsString('class address', $display);
+        Assert::string($display)->contains('classDiagram')->contains('class role')->notContains('class user')->notContains('class address');
     }
 }

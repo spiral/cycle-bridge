@@ -7,9 +7,12 @@ namespace Spiral\Tests\Console\Command\CycleOrm;
 use Cycle\ORM\Schema;
 use Cycle\ORM\SchemaInterface;
 use Mockery as m;
+use Spiral\App\Entities\User;
 use Spiral\Boot\MemoryInterface;
 use Spiral\Cycle\Config\CycleConfig;
 use Spiral\Tests\ConsoleTest;
+use Testo\Assert;
+use Testo\Test;
 
 final class UpdateCommandTest extends ConsoleTest
 {
@@ -19,6 +22,7 @@ final class UpdateCommandTest extends ConsoleTest
         'CYCLE_SCHEMA_CACHE' => true,
     ];
 
+    #[Test]
     public function testGetSchema(): void
     {
         $this->runCommand('cycle');
@@ -26,14 +30,12 @@ final class UpdateCommandTest extends ConsoleTest
         /** @var SchemaInterface $schema */
         $schema = $this->getContainer()->get(SchemaInterface::class);
 
-        $this->assertTrue($schema->defines('user'));
+        Assert::true($schema->defines('user'));
 
-        $this->assertSame(
-            \Spiral\App\Entities\User::class,
-            $schema->define('user', Schema::ENTITY),
-        );
+        Assert::same($schema->define('user', Schema::ENTITY), User::class);
     }
 
+    #[Test]
     public function testGetSchemaFromMemory(): void
     {
         $memory = m::mock(MemoryInterface::class);
@@ -46,9 +48,10 @@ final class UpdateCommandTest extends ConsoleTest
         /** @var SchemaInterface $schema */
         $schema = $this->getContainer()->get(SchemaInterface::class);
 
-        $this->assertFalse($schema->defines('user'));
+        Assert::false($schema->defines('user'));
     }
 
+    #[Test]
     public function testSchemaDefaultsShouldBePassedToCompiler(): void
     {
         $config['schema']['defaults'][SchemaInterface::TYPECAST_HANDLER][] = 'foo';
@@ -72,6 +75,6 @@ final class UpdateCommandTest extends ConsoleTest
 
         $this->runCommand('cycle');
 
-        $this->assertSame(['foo'], $memory->loadData('cycle')['role'][SchemaInterface::TYPECAST_HANDLER]);
+        Assert::same($memory->loadData('cycle')['role'][SchemaInterface::TYPECAST_HANDLER], ['foo']);
     }
 }

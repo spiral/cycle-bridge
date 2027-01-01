@@ -7,6 +7,8 @@ namespace Spiral\Tests\Console\Command\Migrate;
 use Cycle\Database\Database;
 use Cycle\Database\DatabaseInterface;
 use Spiral\Tests\ConsoleTest;
+use Testo\Assert;
+use Testo\Test;
 
 final class InitCommandTest extends ConsoleTest
 {
@@ -15,16 +17,17 @@ final class InitCommandTest extends ConsoleTest
         'USE_MIGRATIONS' => true,
     ];
 
+    #[Test]
     public function testMigrationTableShouldBeCreated(): void
     {
         /** @var Database $db */
         $db = $this->getContainer()->get(DatabaseInterface::class);
 
-        $this->assertCount(0, $db->getTables());
+        Assert::count($db->getTables(), 0);
 
         $this->runCommand('migrate:init');
 
-        $this->assertCount(1, $db->getTables());
-        $this->assertSame('migrations', $db->getTables()[0]->getName());
+        Assert::count($db->getTables(), 1);
+        Assert::same($db->getTables()[0]->getName(), 'migrations');
     }
 }

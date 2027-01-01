@@ -6,6 +6,8 @@ namespace Spiral\Tests\Console\Command\Migrate;
 
 use Cycle\Database\DatabaseInterface;
 use Spiral\Tests\ConsoleTest;
+use Testo\Assert;
+use Testo\Test;
 
 final class ReplayCommandTest extends ConsoleTest
 {
@@ -14,23 +16,24 @@ final class ReplayCommandTest extends ConsoleTest
         'USE_MIGRATIONS' => true,
     ];
 
+    #[Test]
     public function testMigrateReplay(): void
     {
         /** @var DatabaseInterface $db */
         $db = $this->getContainer()->get(DatabaseInterface::class);
-        $this->assertSame([], $db->getTables());
+        Assert::same($db->getTables(), []);
 
         $this->runCommand('migrate:init');
 
         $this->assertConsoleCommandOutputContainsStrings('migrate:replay', [], 'No');
 
         $this->runCommand('cycle:migrate');
-        $this->assertCount(1, $db->getTables());
+        Assert::count($db->getTables(), 1);
 
         $this->runCommand('migrate');
-        $this->assertCount(4, $db->getTables());
+        Assert::count($db->getTables(), 4);
 
         $this->runCommand('migrate:replay');
-        $this->assertCount(4, $db->getTables());
+        Assert::count($db->getTables(), 4);
     }
 }

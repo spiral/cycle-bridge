@@ -4,10 +4,13 @@ declare(strict_types=1);
 
 namespace Spiral\Tests\Validation;
 
-use PHPUnit\Framework\TestCase;
 use Spiral\Cycle\Validation\EntityChecker;
+use Testo\Assert;
+use Testo\Expect;
+use Testo\Test;
 
-final class EntityCheckerUnitTest extends TestCase
+#[Test]
+final class EntityCheckerUnitTest
 {
     use EntityCheckerTrait;
 
@@ -18,7 +21,7 @@ final class EntityCheckerUnitTest extends TestCase
             ->andReturn($this->makeRepository());
         $checker = new EntityChecker($orm);
 
-        $this->assertFalse($checker->exists(42, 'test'));
+        Assert::false($checker->exists(42, 'test'));
     }
 
     public function testExistsByPk(): void
@@ -32,7 +35,7 @@ final class EntityCheckerUnitTest extends TestCase
             );
         $checker = new EntityChecker($orm);
 
-        $this->assertTrue($checker->exists(42, 'test'));
+        Assert::true($checker->exists(42, 'test'));
     }
 
     public function testExistsByCompositePk(): void
@@ -47,10 +50,10 @@ final class EntityCheckerUnitTest extends TestCase
             );
         $checker = new EntityChecker($orm);
 
-        $this->assertTrue($checker->exists([42, 69], 'test'));
-        $this->assertFalse($checker->exists([69, 42], 'test'));
-        $this->assertFalse($checker->exists([42, 42], 'test'));
-        $this->assertFalse($checker->exists([42], 'test'));
+        Assert::true($checker->exists([42, 69], 'test'));
+        Assert::false($checker->exists([69, 42], 'test'));
+        Assert::false($checker->exists([42, 42], 'test'));
+        Assert::false($checker->exists([42], 'test'));
     }
 
     public function testExistsByCustomField(): void
@@ -64,8 +67,8 @@ final class EntityCheckerUnitTest extends TestCase
             );
         $checker = new EntityChecker($orm);
 
-        $this->assertTrue($checker->exists('bar', 'test', 'foo'));
-        $this->assertFalse($checker->exists('baz', 'test', 'foo'));
+        Assert::true($checker->exists('bar', 'test', 'foo'));
+        Assert::false($checker->exists('baz', 'test', 'foo'));
     }
 
     public function testNonExistByArrayPk(): void
@@ -75,7 +78,7 @@ final class EntityCheckerUnitTest extends TestCase
             ->andReturn($this->makeRepository());
         $checker = new EntityChecker($orm);
 
-        $this->assertFalse($checker->exists([42, 1], 'test'));
+        Assert::false($checker->exists([42, 1], 'test'));
     }
 
     public function testRepositoryNotSupportsExistByPkMultiple(): void
@@ -88,7 +91,8 @@ final class EntityCheckerUnitTest extends TestCase
             ]));
         $checker = new EntityChecker($orm);
 
-        $this->expectExceptionMessage('repository doesn\'t support the multiple validation');
+        Expect::exception(\Throwable::class)
+            ->withMessageContaining('repository doesn\'t support the multiple validation');
 
         $checker->exists([42, 1], 'test', multiple: true);
     }
@@ -103,7 +107,8 @@ final class EntityCheckerUnitTest extends TestCase
             ]));
         $checker = new EntityChecker($orm);
 
-        $this->expectExceptionMessage('repository doesn\'t support the multiple validation by custom field');
+        Expect::exception(\Throwable::class)
+            ->withMessageContaining('repository doesn\'t support the multiple validation by custom field');
 
         $checker->exists(['bar', 'baz'], 'test', 'foo', multiple: true);
     }
@@ -118,7 +123,8 @@ final class EntityCheckerUnitTest extends TestCase
             ]));
         $checker = new EntityChecker($orm);
 
-        $this->expectExceptionMessage('repository doesn\'t support the case insensitive validation by custom field');
+        Expect::exception(\Throwable::class)
+            ->withMessageContaining('repository doesn\'t support the case insensitive validation by custom field');
 
         $checker->exists(['bar', 'baz'], 'test', 'foo', ignoreCase: true);
     }
@@ -133,7 +139,8 @@ final class EntityCheckerUnitTest extends TestCase
             ]));
         $checker = new EntityChecker($orm);
 
-        $this->expectExceptionMessage('repository doesn\'t support the case insensitive validation by custom field');
+        Expect::exception(\Throwable::class)
+            ->withMessageContaining('repository doesn\'t support the case insensitive validation by custom field');
 
         $checker->exists(['bar', 'baz'], 'test', 'foo', ignoreCase: true, multiple: true);
     }

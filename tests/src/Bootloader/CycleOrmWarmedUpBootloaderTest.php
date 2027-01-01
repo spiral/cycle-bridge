@@ -11,6 +11,9 @@ use Mockery as m;
 use Spiral\Core\Container;
 use Spiral\Cycle\Config\CycleConfig;
 use Spiral\Tests\BaseTest;
+use Testo\Assert;
+use Testo\Lifecycle\BeforeTest;
+use Testo\Test;
 
 final class CycleOrmWarmedUpBootloaderTest extends BaseTest
 {
@@ -18,13 +21,15 @@ final class CycleOrmWarmedUpBootloaderTest extends BaseTest
         'CYCLE_SCHEMA_WARMUP' => true,
     ];
 
+    #[Test]
     public function testOrmWarmupConfig(): void
     {
         $config = $this->getContainer()->get(CycleConfig::class);
 
-        $this->assertTrue($config->warmup());
+        Assert::true($config->warmup());
     }
 
+    #[BeforeTest]
     protected function setUp(): void
     {
         $orm = m::mock(OrmWithPrepareServicesMockStub::class);

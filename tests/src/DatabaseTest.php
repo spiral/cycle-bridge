@@ -4,17 +4,14 @@ declare(strict_types=1);
 
 namespace Spiral\Tests;
 
-use Spiral\DatabaseSeeder\Database\Traits\DatabaseAsserts;
+use Spiral\DatabaseSeeder\Database\DatabaseState;
 use Spiral\DatabaseSeeder\Database\Traits\Helper;
-use Spiral\DatabaseSeeder\Database\Traits\ShowQueries;
-use Spiral\DatabaseSeeder\Database\Traits\Transactions;
+use Testo\Lifecycle\AfterTest;
+use Testo\Lifecycle\BeforeTest;
 
 abstract class DatabaseTest extends BaseTest
 {
-    use Transactions;
     use Helper;
-    use DatabaseAsserts;
-    use ShowQueries;
 
     public function persist(object ...$entity): void
     {
@@ -35,8 +32,28 @@ abstract class DatabaseTest extends BaseTest
         return $this->getRepositoryFor($entity)->findByPK($entity->{$pkField});
     }
 
+    /**
+     * Wraps each test in a transaction, as the `Transactions` trait of spiral-packages/database-seeder does:
+     * its strategy accepts only the PHPUnit-based `Spiral\Testing\TestCase`.
+     */
+    #[BeforeTest]
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        if (!DatabaseState::$migrated) {
+            $this->runCommand('migrate', ['--force' => true]);
+            DatabaseState::$migrated = true;
+        }
+
+        $this->getCurrentDatabaseDriver()->beginTransaction();
+    }
+
+    #[AfterTest]
     protected function tearDown(): void
     {
+        $this->getCurrentDatabaseDriver()->rollbackTransaction();
+
         parent::tearDown();
 
         $this->cleanIdentityMap();

@@ -7,49 +7,43 @@ namespace Spiral\Tests\Bootloader;
 use Spiral\Cycle\Scaffolder\Declaration;
 use Spiral\Scaffolder\Config\ScaffolderConfig;
 use Spiral\Tests\BaseTest;
+use Testo\Assert;
+use Testo\Test;
 
 final class ScaffolderBootloaderTest extends BaseTest
 {
+    #[Test]
     public function testDeclarationsShouldBeAdded(): void
     {
         $config = $this->getConfig(ScaffolderConfig::CONFIG);
 
-        $this->assertIsArray($config);
+        Assert::array($config);
 
         $declarations = $config['defaults']['declarations'] ?? $config['declarations'];
 
-        $this->assertIsArray($declarations);
-        $this->assertIsArray($declarations['migration']);
-        $this->assertIsArray($declarations['entity']);
-        $this->assertIsArray($declarations['repository']);
+        Assert::array($declarations);
+        Assert::array($declarations['migration']);
+        Assert::array($declarations['entity']);
+        Assert::array($declarations['repository']);
 
-        $this->assertSame(
-            [
-                'namespace' => '',
-                'postfix'   => 'Migration',
-                'class'     => Declaration\MigrationDeclaration::class,
-            ],
-            $declarations['migration'],
-        );
+        Assert::same($declarations['migration'], [
+            'namespace' => '',
+            'postfix'   => 'Migration',
+            'class'     => Declaration\MigrationDeclaration::class,
+        ]);
 
-        $this->assertSame(
-            [
-                'namespace' => 'Database',
-                'postfix'   => '',
-                'options'   => [
-                    'annotated' => Declaration\Entity\AnnotatedDeclaration::class,
-                ],
+        Assert::same($declarations['entity'], [
+            'namespace' => 'Database',
+            'postfix'   => '',
+            'options'   => [
+                'annotated' => Declaration\Entity\AnnotatedDeclaration::class,
             ],
-            $declarations['entity'],
-        );
+        ]);
 
-        $this->assertSame(
-            [
-                'namespace' => 'Repository',
-                'postfix'   => 'Repository',
-                'class'     => Declaration\RepositoryDeclaration::class,
-            ],
-            $declarations['repository'],
-        );
+        Assert::same($declarations['repository'], [
+            'namespace' => 'Repository',
+            'postfix'   => 'Repository',
+            'class'     => Declaration\RepositoryDeclaration::class,
+        ]);
     }
 }

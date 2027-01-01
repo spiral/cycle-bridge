@@ -7,6 +7,8 @@ namespace Spiral\Tests\Console\Command\Migrate;
 use Cycle\Database\Database;
 use Cycle\Database\DatabaseInterface;
 use Spiral\Tests\ConsoleTest;
+use Testo\Assert;
+use Testo\Test;
 
 final class StatusCommandTest extends ConsoleTest
 {
@@ -15,29 +17,30 @@ final class StatusCommandTest extends ConsoleTest
         'USE_MIGRATIONS' => true,
     ];
 
+    #[Test]
     public function testCheckMigratinoStatus(): void
     {
         /** @var Database $db */
         $db = $this->getContainer()->get(DatabaseInterface::class);
-        $this->assertCount(0, $db->getTables());
+        Assert::count($db->getTables(), 0);
 
         $this->assertConsoleCommandOutputContainsStrings('migrate:status', [], 'No migrations');
 
         $this->runCommand('migrate:init');
 
         $out = $this->runCommand('migrate:status');
-        $this->assertStringContainsString('No migrations', $out);
+        Assert::string($out)->contains('No migrations');
 
         $this->runCommand('cycle:migrate');
-        $this->assertCount(1, $db->getTables());
+        Assert::count($db->getTables(), 1);
 
         $out = $this->runCommand('migrate:status');
-        $this->assertStringContainsString('not executed yet', $out);
+        Assert::string($out)->contains('not executed yet');
 
         $this->runCommand('migrate');
-        $this->assertCount(4, $db->getTables());
+        Assert::count($db->getTables(), 4);
 
         $out2 = $this->runCommand('migrate:status');
-        $this->assertNotSame($out, $out2);
+        Assert::notSame($out2, $out);
     }
 }

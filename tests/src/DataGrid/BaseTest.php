@@ -9,11 +9,15 @@ use Cycle\Database\Query\SelectQuery;
 use Spiral\Cycle\DataGrid\Writer\QueryWriter;
 use Spiral\DataGrid\Compiler;
 use Spiral\DataGrid\SpecificationInterface;
+use Testo\Assert;
+use Testo\Common\Attribute\AssertMethod;
+use Testo\Lifecycle\BeforeTest;
 
 abstract class BaseTest extends \Spiral\Tests\BaseTest
 {
     protected DatabaseInterface $db;
 
+    #[BeforeTest]
     protected function setUp(): void
     {
         parent::setUp();
@@ -33,11 +37,9 @@ abstract class BaseTest extends \Spiral\Tests\BaseTest
         return $compiler->compile($source, ...$specifications);
     }
 
+    #[AssertMethod]
     protected function assertEqualSQL(string $expected, SelectQuery $compiled): void
     {
-        $this->assertSame(
-            \preg_replace("/\s+/", '', $expected),
-            \preg_replace("/\s+/", '', (string) $compiled),
-        );
+        Assert::same(\preg_replace("/\s+/", '', (string) $compiled), \preg_replace("/\s+/", '', $expected));
     }
 }
