@@ -9,6 +9,11 @@ use Spiral\App\Entities\User;
 use Spiral\Tests\BaseTest;
 use Spiral\Validation\ValidationProviderInterface;
 use Spiral\Validator\FilterDefinition;
+use Testo\Assert;
+use Testo\Data\DataProvider;
+use Testo\Expect;
+use Testo\Lifecycle\BeforeTest;
+use Testo\Test;
 
 final class EntityCheckerTest extends BaseTest
 {
@@ -144,9 +149,8 @@ final class EntityCheckerTest extends BaseTest
         yield from $this->uniqueDataProvider();
     }
 
-    /**
-     * @dataProvider mainDataProvider
-     */
+    #[Test]
+    #[DataProvider('mainDataProvider')]
     public function testExistsAndUnique(
         array $rules,
         array $entityData,
@@ -155,7 +159,7 @@ final class EntityCheckerTest extends BaseTest
         $provider = $this->getContainer()->get(ValidationProviderInterface::class);
         $validator = $provider->getValidation(FilterDefinition::class)->validate($entityData, $rules);
 
-        $this->assertSame($valid, $validator->isValid());
+        Assert::same($validator->isValid(), $valid);
     }
 
     public function badCasesProvider(): iterable
@@ -178,9 +182,8 @@ final class EntityCheckerTest extends BaseTest
         ];
     }
 
-    /**
-     * @dataProvider badCasesProvider
-     */
+    #[Test]
+    #[DataProvider('badCasesProvider')]
     public function testExistsAndUniqueExceptions(
         array $rules,
         array $entityData,
@@ -189,10 +192,11 @@ final class EntityCheckerTest extends BaseTest
         $provider = $this->getContainer()->get(ValidationProviderInterface::class);
         $validator = $provider->getValidation(FilterDefinition::class)->validate($entityData, $rules);
 
-        $this->expectExceptionMessage($exceptionText);
+        Expect::exception(\Throwable::class)->withMessageContaining($exceptionText);
         $validator->isValid();
     }
 
+    #[BeforeTest]
     protected function setUp(): void
     {
         parent::setUp();

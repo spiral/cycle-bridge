@@ -8,29 +8,33 @@ use Cycle\Database\Database;
 use Cycle\Database\DatabaseInterface;
 use Cycle\Database\Exception\DBALException;
 use Spiral\Tests\ConsoleTest;
+use Testo\Assert;
+use Testo\Assert\ExpectException;
+use Testo\Test;
 
 final class TableCommandTest extends ConsoleTest
 {
+    #[Test]
+    #[ExpectException(DBALException::class)]
     public function testDescribeWrongDB(): void
     {
-        $this->expectException(DBALException::class);
-
         $this->runCommand('db:table', [
             '--database' => 'missing',
             'table' => 'missing',
         ]);
     }
 
+    #[Test]
+    #[ExpectException(DBALException::class)]
     public function testDescribeWrongTable(): void
     {
-        $this->expectException(DBALException::class);
-
         $this->runCommand('db:table', [
             '--database' => 'runtime',
             'table' => 'missing',
         ]);
     }
 
+    #[Test]
     public function testDescribeExisted(): void
     {
         /** @var Database $db */
@@ -55,9 +59,6 @@ final class TableCommandTest extends ConsoleTest
             'table' => 'sample',
         ]);
 
-        $this->assertStringContainsString('primary_id', $output);
-        $this->assertStringContainsString('some_int', $output);
-        $this->assertStringContainsString('custom_index', $output);
-        $this->assertStringContainsString('sample1', $output);
+        Assert::string($output)->contains('primary_id')->contains('some_int')->contains('custom_index')->contains('sample1');
     }
 }

@@ -6,9 +6,11 @@ namespace Spiral\Tests\DataGrid\QueryWriter;
 
 use Spiral\DataGrid\Specification\Pagination;
 use Spiral\Tests\DataGrid\BaseTest;
+use Testo\Test;
 
-class WritePaginationTest extends BaseTest
+final class WritePaginationTest extends BaseTest
 {
+    #[Test]
     public function testLimit(): void
     {
         $select = $this->compile(
@@ -22,6 +24,7 @@ class WritePaginationTest extends BaseTest
         );
     }
 
+    #[Test]
     public function testLimitOffset(): void
     {
         $select = $this->compile(
@@ -36,6 +39,7 @@ class WritePaginationTest extends BaseTest
         );
     }
 
+    #[Test]
     public function testPaginate(): void
     {
         $select = $this->compile(
@@ -49,6 +53,7 @@ class WritePaginationTest extends BaseTest
         );
     }
 
+    #[Test]
     public function testPaginate2(): void
     {
         $select = $this->compile(
@@ -62,6 +67,7 @@ class WritePaginationTest extends BaseTest
         );
     }
 
+    #[Test]
     public function testPaginate3(): void
     {
         $select = $this->compile(

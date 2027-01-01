@@ -9,9 +9,12 @@ use Spiral\Cycle\Console\Command\Database;
 use Spiral\Cycle\Console\Command\Migrate;
 use Spiral\Cycle\Console\Command\Scaffolder;
 use Spiral\Tests\BaseTest;
+use Testo\Assert;
+use Testo\Test;
 
 final class CommandBootloaderTest extends BaseTest
 {
+    #[Test]
     public function testCommandsShouldBeRegistered(): void
     {
         $commands = [
@@ -34,7 +37,7 @@ final class CommandBootloaderTest extends BaseTest
         $registeredCommands = $this->getConfig('console')['commands'] ?? [];
 
         foreach ($commands as $command) {
-            $this->assertContains($command, $registeredCommands);
+            Assert::contains($registeredCommands, $command);
         }
     }
 }

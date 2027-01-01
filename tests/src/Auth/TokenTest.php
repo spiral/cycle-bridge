@@ -7,31 +7,35 @@ namespace Spiral\Tests\Auth;
 use Spiral\Auth\Exception\TokenStorageException;
 use Spiral\Cycle\Auth\Token;
 use Spiral\Tests\BaseTest;
+use Testo\Assert;
+use Testo\Expect;
+use Testo\Test;
 
 final class TokenTest extends BaseTest
 {
+    #[Test]
     public function testGetPayloadWithString(): void
     {
         $payload = ['key' => 'val'];
 
         $token = $this->buildToken($payload);
 
-        $this->assertEquals($payload, $token->getPayload());
-        $this->assertEquals($payload, $token->getPayload());
-        $this->assertEquals($payload, $token->getPayload());
+        Assert::equals($token->getPayload(), $payload);
+        Assert::equals($token->getPayload(), $payload);
+        Assert::equals($token->getPayload(), $payload);
     }
 
     /**
      * @throws \ReflectionException
      */
+    #[Test]
     public function testGetPayloadWithBadPayload(): void
     {
         $brokenPayload = '{"some": "val"]';
 
         $token = $this->setProtectedProperty($this->buildToken(), 'payload', $brokenPayload);
 
-        $this->expectException(TokenStorageException::class);
-        $this->expectExceptionMessage('Token payload is not valid!');
+        Expect::exception(TokenStorageException::class)->withMessageContaining('Token payload is not valid!');
 
         $token->getPayload();
     }
@@ -40,14 +44,14 @@ final class TokenTest extends BaseTest
      *
      * @throws \ReflectionException
      */
+    #[Test]
     public function testGetPayloadWithBadResourcePayload(): void
     {
         $resourcePayload = \fopen('php://memory', 'r');
 
         $token = $this->setProtectedProperty($this->buildToken(), 'payload', $resourcePayload);
 
-        $this->expectException(TokenStorageException::class);
-        $this->expectExceptionMessage('Token payload is not valid!');
+        Expect::exception(TokenStorageException::class)->withMessageContaining('Token payload is not valid!');
 
         $token->getPayload();
     }

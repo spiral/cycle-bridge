@@ -12,6 +12,9 @@ use Spiral\App\Repositories\UserRepository;
 use Spiral\Cycle\Bootloader\PrototypeBootloader;
 use Spiral\Prototype\PrototypeRegistry;
 use Spiral\Tests\BaseTest;
+use Testo\Assert;
+use Testo\Data\DataProvider;
+use Testo\Test;
 
 final class PrototypeBootloaderTest extends BaseTest
 {
@@ -22,27 +25,21 @@ final class PrototypeBootloaderTest extends BaseTest
         ]);
     }
 
-    /**
-     * @dataProvider propertiesDataProvider
-     */
+    #[Test]
+    #[DataProvider('propertiesDataProvider')]
     public function testBindProperties(string $expected, string $property): void
     {
         $registry = $this->getContainer()->get(PrototypeRegistry::class);
 
-        $this->assertInstanceOf(
-            $expected,
-            $this->getContainer()->get($registry->resolveProperty($property)->type->name()),
-        );
+        Assert::instanceOf($this->getContainer()->get($registry->resolveProperty($property)->type->name()), $expected);
     }
 
+    #[Test]
     public function testBindCycleEntities(): void
     {
         $registry = $this->getContainer()->get(PrototypeRegistry::class);
 
-        $this->assertInstanceOf(
-            UserRepository::class,
-            $this->getContainer()->get($registry->resolveProperty('users')->type->name()),
-        );
+        Assert::instanceOf($this->getContainer()->get($registry->resolveProperty('users')->type->name()), UserRepository::class);
     }
 
     public function propertiesDataProvider(): \Traversable

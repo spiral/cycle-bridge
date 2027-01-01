@@ -7,21 +7,23 @@ namespace Spiral\Tests\Scaffolder\Declaration\Entity;
 use Spiral\Cycle\Scaffolder\Declaration\Entity\AnnotatedDeclaration;
 use Spiral\Scaffolder\Config\ScaffolderConfig;
 use Spiral\Tests\BaseTest;
+use Testo\Assert;
+use Testo\Data\DataProvider;
+use Testo\Test;
 
 final class AnnotatedDeclarationTest extends BaseTest
 {
-    /**
-     * @dataProvider fieldsProvider
-     */
+    #[Test]
+    #[DataProvider('fieldsProvider')]
     public function testAddField(string $name, string $accessibility, string $type, string $expectedType): void
     {
         $declaration = new AnnotatedDeclaration($this->getContainer()->get(ScaffolderConfig::class), 'test');
 
         $property = $declaration->addField($name, $accessibility, $type);
 
-        $this->assertSame($name, $property->getName());
-        $this->assertSame($accessibility, $property->getVisibility()->value);
-        $this->assertSame($expectedType, $property->getType());
+        Assert::same($property->getName(), $name);
+        Assert::same($property->getVisibility()->value, $accessibility);
+        Assert::same($property->getType(), $expectedType);
     }
 
     public function fieldsProvider(): \Traversable

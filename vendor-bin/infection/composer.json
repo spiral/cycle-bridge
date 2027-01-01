@@ -1,6 +1,7 @@
 {
     "require": {
-        "infection/infection": "^0.35.16"
+        "infection/infection": "^0.35.16",
+        "testo/bridge-infection": "^0.1.9"
     },
     "config": {
         "allow-plugins": {

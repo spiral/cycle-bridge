@@ -5,11 +5,15 @@ declare(strict_types=1);
 namespace Spiral\Tests\Console\Command\CycleOrm;
 
 use Cycle\ORM\SchemaInterface;
+use Spiral\App\Entities\Tag;
 use Spiral\Boot\MemoryInterface;
 use Spiral\Cycle\Annotated\Locator\ListenerEntityLocator;
 use Spiral\Cycle\Config\CycleConfig;
 use Spiral\Files\Files;
 use Spiral\Tests\ConsoleTest;
+use Testo\Assert;
+use Testo\Lifecycle\BeforeTest;
+use Testo\Test;
 
 final class MigrateCommandTest extends ConsoleTest
 {
@@ -27,6 +31,7 @@ final class MigrateCommandTest extends ConsoleTest
         'add foreign key on [user_id]',
     ];
 
+    #[Test]
     public function testMigrate(): void
     {
         // Create migration
@@ -53,6 +58,7 @@ final class MigrateCommandTest extends ConsoleTest
         ]);
     }
 
+    #[Test]
     public function testMigrateNoChanges(): void
     {
         $this->runCommand('cycle:migrate');
@@ -60,6 +66,7 @@ final class MigrateCommandTest extends ConsoleTest
         $this->assertConsoleCommandOutputContainsStrings('cycle:migrate', [], 'No database changes');
     }
 
+    #[Test]
     public function testMigrationShouldBeCreatedWhenNewEntityAppeared(): void
     {
         $this->assertConsoleCommandOutputContainsStrings('cycle:migrate', ['-r' => true], self::USER_MIGRATION);
@@ -89,7 +96,7 @@ final class MigrateCommandTest extends ConsoleTest
         );
 
         $listener = $this->getContainer()->get(ListenerEntityLocator::class);
-        $listener->listen(new \ReflectionClass(\Spiral\App\Entities\Tag::class));
+        $listener->listen(new \ReflectionClass(Tag::class));
 
         $this->assertConsoleCommandOutputContainsStrings('cycle:migrate', ['-r' => true], [
             'default.tags',
@@ -100,6 +107,7 @@ final class MigrateCommandTest extends ConsoleTest
         $fs->delete($entityPatch);
     }
 
+    #[Test]
     public function testSchemaDefaultsShouldBePassedToCompiler(): void
     {
         $config['schema']['defaults'][SchemaInterface::TYPECAST_HANDLER][] = 'foo';
@@ -123,9 +131,10 @@ final class MigrateCommandTest extends ConsoleTest
 
         $this->runCommand('cycle:migrate');
 
-        $this->assertSame(['foo'], $memory->loadData('cycle')['role'][SchemaInterface::TYPECAST_HANDLER]);
+        Assert::same($memory->loadData('cycle')['role'][SchemaInterface::TYPECAST_HANDLER], ['foo']);
     }
 
+    #[BeforeTest]
     protected function setUp(): void
     {
         parent::setUp();

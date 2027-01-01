@@ -8,24 +8,29 @@ use Cycle\Database\Database;
 use Cycle\Database\DatabaseInterface;
 use Spiral\App\Injector\DatabaseInjectorAliasResolverTester;
 use Spiral\Tests\BaseTest;
+use Testo\Assert;
+use Testo\Test;
 
 final class DatabaseInjectorTest extends BaseTest
 {
+    #[Test]
     public function testInjectRepository(): void
     {
-        $this->assertInstanceOf(DatabaseInterface::class, $this->getContainer()->get(DatabaseInterface::class));
-        $this->assertInstanceOf(Database::class, $this->getContainer()->get(Database::class));
+        Assert::instanceOf($this->getContainer()->get(DatabaseInterface::class), DatabaseInterface::class);
+        Assert::instanceOf($this->getContainer()->get(Database::class), Database::class);
     }
 
+    #[Test]
     public function testAlias(): void
     {
         $obj = $this->getContainer()->get(DatabaseInjectorAliasResolverTester::class);
-        $this->assertInstanceOf(Database::class, $obj->dbRuntime);
-        $this->assertInstanceOf(Database::class, $obj->dbOther);
-        $this->assertSame($obj->dbRuntime, $obj->dbSqlite);
-        $this->assertSame($obj->dbOther, $obj->dbPostgres);
+        Assert::instanceOf($obj->dbRuntime, Database::class);
+        Assert::instanceOf($obj->dbOther, Database::class);
+        Assert::same($obj->dbSqlite, $obj->dbRuntime);
+        Assert::same($obj->dbPostgres, $obj->dbOther);
     }
 
+    #[Test]
     public function testUseUndeclaredContext(): void
     {
         $c = $this->getContainer();
@@ -33,6 +38,6 @@ final class DatabaseInjectorTest extends BaseTest
         $database1 = $c->invoke([DatabaseInjectorAliasResolverTester::class, 'getDefaultDatabase']);
         $database2 = $c->get(DatabaseInterface::class);
 
-        $this->assertSame($database2, $database1);
+        Assert::same($database1, $database2);
     }
 }

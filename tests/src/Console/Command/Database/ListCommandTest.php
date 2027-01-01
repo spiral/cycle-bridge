@@ -8,9 +8,12 @@ use Cycle\Database\Database;
 use Cycle\Database\DatabaseInterface;
 use Cycle\Database\DatabaseManager;
 use Spiral\Tests\ConsoleTest;
+use Testo\Assert;
+use Testo\Test;
 
 final class ListCommandTest extends ConsoleTest
 {
+    #[Test]
     public function testList(): void
     {
         /** @var Database $db */
@@ -30,12 +33,10 @@ final class ListCommandTest extends ConsoleTest
 
         $output = $this->runCommand('db:list');
 
-        $this->assertStringContainsString('SQLite', $output);
-        $this->assertStringContainsString(':memory:', $output);
-        $this->assertStringContainsString('sample', $output);
-        $this->assertStringContainsString('outer', $output);
+        Assert::string($output)->contains('SQLite')->contains(':memory:')->contains('sample')->contains('outer');
     }
 
+    #[Test]
     public function testBrokenList(): void
     {
         /** @var DatabaseManager $dm */
@@ -51,8 +52,6 @@ final class ListCommandTest extends ConsoleTest
 
         $output = $this->runCommand('db:list', ['db' => 'another']);
 
-        $this->assertStringContainsString('Postgres', $output);
-        $this->assertStringContainsString('database', $output);
-        $this->assertStringContainsString('another', $output);
+        Assert::string($output)->contains('Postgres')->contains('database')->contains('another');
     }
 }

@@ -9,32 +9,36 @@ use Spiral\Boot\BootloadManager\BootloadManager;
 use Spiral\Boot\FinalizerInterface;
 use Spiral\Cycle\Bootloader\DisconnectsBootloader;
 use Spiral\Tests\BaseTest;
+use Testo\Assert;
+use Testo\Test;
 
 final class DisconnectsBootloaderTest extends BaseTest
 {
+    #[Test]
     public function testConnected(): void
     {
         $db = $this->getContainer()->get(DatabaseInterface::class);
 
         $db->begin();
-        $this->assertTrue($db->getDriver(DatabaseInterface::READ)->isConnected());
+        Assert::true($db->getDriver(DatabaseInterface::READ)->isConnected());
         $db->rollback();
     }
 
+    #[Test]
     public function testDisconnected(): void
     {
         $db = $this->getContainer()->get(DatabaseInterface::class);
 
         $db->begin();
-        $this->assertTrue($db->getDriver(DatabaseInterface::READ)->isConnected());
+        Assert::true($db->getDriver(DatabaseInterface::READ)->isConnected());
         $db->rollback();
 
         $this->getContainer()->get(BootloadManager::class)->bootload([
             DisconnectsBootloader::class,
         ]);
 
-        $this->assertTrue($db->getDriver(DatabaseInterface::READ)->isConnected());
+        Assert::true($db->getDriver(DatabaseInterface::READ)->isConnected());
         $this->getContainer()->get(FinalizerInterface::class)->finalize();
-        $this->assertFalse($db->getDriver(DatabaseInterface::READ)->isConnected());
+        Assert::false($db->getDriver(DatabaseInterface::READ)->isConnected());
     }
 }

@@ -10,9 +10,13 @@ use Spiral\DataGrid\Exception\CompilerException;
 use Spiral\DataGrid\Specification\Filter;
 use Spiral\DataGrid\Specification\Value\IntValue;
 use Spiral\Tests\DataGrid\BaseTest;
+use Testo\Assert;
+use Testo\Assert\ExpectException;
+use Testo\Test;
 
-class WriteFilterTest extends BaseTest
+final class WriteFilterTest extends BaseTest
 {
+    #[Test]
     public function testEquals(): void
     {
         $select = $this->compile(
@@ -26,15 +30,17 @@ class WriteFilterTest extends BaseTest
         );
     }
 
+    #[Test]
+    #[ExpectException(CompilerException::class)]
     public function testEqualsNoValue(): void
     {
-        $this->expectException(CompilerException::class);
         $this->compile(
             $this->initQuery(),
             new Filter\Equals('balance', new IntValue()),
         );
     }
 
+    #[Test]
     public function testLike(): void
     {
         $select = $this->compile(
@@ -48,6 +54,7 @@ class WriteFilterTest extends BaseTest
         );
     }
 
+    #[Test]
     public function testLikePattern(): void
     {
         $select = $this->compile(
@@ -61,6 +68,7 @@ class WriteFilterTest extends BaseTest
         );
     }
 
+    #[Test]
     public function testAll(): void
     {
         $select = $this->compile(
@@ -77,6 +85,7 @@ class WriteFilterTest extends BaseTest
         );
     }
 
+    #[Test]
     public function testAny(): void
     {
         $select = $this->compile(
@@ -93,6 +102,7 @@ class WriteFilterTest extends BaseTest
         );
     }
 
+    #[Test]
     public function testAnyAndAnyQuery(): void
     {
         $select = $this->compile(
@@ -115,6 +125,7 @@ class WriteFilterTest extends BaseTest
         );
     }
 
+    #[Test]
     public function testInArray(): void
     {
         $select = $this->compile(
@@ -128,6 +139,7 @@ class WriteFilterTest extends BaseTest
         );
     }
 
+    #[Test]
     public function testNotInArray(): void
     {
         $select = $this->compile(
@@ -141,6 +153,7 @@ class WriteFilterTest extends BaseTest
         );
     }
 
+    #[Test]
     public function testGt(): void
     {
         $select = $this->compile(
@@ -154,6 +167,7 @@ class WriteFilterTest extends BaseTest
         );
     }
 
+    #[Test]
     public function testGte(): void
     {
         $select = $this->compile(
@@ -167,6 +181,7 @@ class WriteFilterTest extends BaseTest
         );
     }
 
+    #[Test]
     public function testLt(): void
     {
         $select = $this->compile(
@@ -180,6 +195,7 @@ class WriteFilterTest extends BaseTest
         );
     }
 
+    #[Test]
     public function testLte(): void
     {
         $select = $this->compile(
@@ -193,11 +209,13 @@ class WriteFilterTest extends BaseTest
         );
     }
 
+    #[Test]
     public function testMap(): void
     {
-        $this->assertTrue(true);
+        Assert::true(true);
     }
 
+    #[Test]
     public function testNotEquals(): void
     {
         $select = $this->compile(
@@ -211,6 +229,7 @@ class WriteFilterTest extends BaseTest
         );
     }
 
+    #[Test]
     public function testFragmentInjection(): void
     {
         $select = $this->compile(
@@ -224,6 +243,7 @@ class WriteFilterTest extends BaseTest
         );
     }
 
+    #[Test]
     public function testExpressionInjection(): void
     {
         $select = $this->compile(

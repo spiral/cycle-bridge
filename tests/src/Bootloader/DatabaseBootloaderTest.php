@@ -15,29 +15,32 @@ use Psr\Log\LoggerInterface;
 use Spiral\Logger\LogsInterface;
 use Spiral\Tests\BaseTest;
 use Spiral\Tests\ConfigAttribute;
+use Testo\Assert;
+use Testo\Lifecycle\BeforeTest;
+use Testo\Test;
 
 final class DatabaseBootloaderTest extends BaseTest
 {
+    #[Test]
     public function testGetsDatabaseManager(): void
     {
         $this->assertContainerBoundAsSingleton(DatabaseProviderInterface::class, DatabaseManager::class);
         $this->assertContainerBoundAsSingleton(DatabaseManager::class, DatabaseManager::class);
     }
 
+    #[Test]
     public function testGetsDatabase(): void
     {
-        $this->assertInstanceOf(
-            Database::class,
-            $database = $this->getContainer()->get(DatabaseInterface::class),
-        );
+        Assert::instanceOf($database = $this->getContainer()->get(DatabaseInterface::class), Database::class);
         \assert($database instanceof DatabaseInterface);
 
-        $this->assertSame('default', $database->getName());
-        $this->assertSame('SQLite', $database->getType());
+        Assert::same($database->getName(), 'default');
+        Assert::same($database->getType(), 'SQLite');
     }
 
     #[ConfigAttribute(path: 'database.logger.default', value: 'default')]
     #[ConfigAttribute(path: 'database.logger.drivers', value: ['foo' => 'bar'])]
+    #[Test]
     public function testGetDefaultDriverLogger(): void
     {
         $this->runGetterTest('default');
@@ -45,11 +48,13 @@ final class DatabaseBootloaderTest extends BaseTest
 
     #[ConfigAttribute(path: 'database.logger.default', value: 'default')]
     #[ConfigAttribute(path: 'database.logger.drivers', value: ['test' => 'bar'])]
+    #[Test]
     public function testGetBarDriverLogger(): void
     {
         $this->runGetterTest('bar');
     }
 
+    #[BeforeTest]
     protected function setUp(): void
     {
         $this->updateConfig('database.default', 'default');

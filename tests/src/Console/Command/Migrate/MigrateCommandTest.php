@@ -7,6 +7,8 @@ namespace Spiral\Tests\Console\Command\Migrate;
 use Cycle\Database\DatabaseInterface;
 use Spiral\Testing\Attribute\Env;
 use Spiral\Tests\ConsoleTest;
+use Testo\Assert;
+use Testo\Test;
 
 final class MigrateCommandTest extends ConsoleTest
 {
@@ -15,11 +17,12 @@ final class MigrateCommandTest extends ConsoleTest
     ];
 
     #[Env('SAFE_MIGRATIONS', true)]
+    #[Test]
     public function testMigrate(): void
     {
         $db = $this->initMigrations();
         $this->runCommand('migrate');
-        $this->assertCount(4, $db->getTables());
+        Assert::count($db->getTables(), 4);
     }
 
     #[Env('SAFE_MIGRATIONS', false)]
@@ -27,19 +30,19 @@ final class MigrateCommandTest extends ConsoleTest
     {
         $db = $this->initMigrations();
         $this->runCommand('migrate', ['--force' => true]);
-        $this->assertCount(4, $db->getTables());
+        Assert::count($db->getTables(), 4);
     }
 
     #[Env('SAFE_MIGRATIONS', false)]
+    #[Test]
     public function testUnsafeMigrate(): void
     {
         $db = $this->initMigrations();
         $output = $this->runCommand('migrate', [
             '--no-interaction' => true,
         ]);
-        $this->assertStringContainsString('Confirmation is required to run migrations!', $output);
-        $this->assertStringContainsString('Cancelling operation...', $output);
-        $this->assertCount(1, $db->getTables());
+        Assert::string($output)->contains('Confirmation is required to run migrations!')->contains('Cancelling operation...');
+        Assert::count($db->getTables(), 1);
     }
 
     /**
@@ -49,12 +52,12 @@ final class MigrateCommandTest extends ConsoleTest
     {
         /** @var DatabaseInterface $db */
         $db = $this->getContainer()->get(DatabaseInterface::class);
-        $this->assertSame([], $db->getTables());
+        Assert::same($db->getTables(), []);
 
         $this->runCommand('migrate:init');
         $this->runCommand('cycle:migrate');
 
-        $this->assertCount(1, $db->getTables());
+        Assert::count($db->getTables(), 1);
 
         return $db;
     }

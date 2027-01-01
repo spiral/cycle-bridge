@@ -12,14 +12,19 @@ use Spiral\DataGrid\GridSchema;
 use Spiral\DataGrid\Input\ArrayInput;
 use Spiral\DataGrid\Specification\Pagination\PagePaginator;
 use Spiral\DataGrid\Specification\Sorter\Sorter;
+use Testo\Assert;
+use Testo\Lifecycle\BeforeTest;
+use Testo\Test;
 
 final class GeneratorTest extends BaseTest
 {
+    #[Test]
     public function testSelect(): void
     {
-        $this->assertCount(3, $this->db->table('users'));
+        Assert::count($this->db->table('users'), 3);
     }
 
+    #[Test]
     public function testBasePaginate(): void
     {
         $schema = new GridSchema();
@@ -32,22 +37,23 @@ final class GeneratorTest extends BaseTest
                 $schema,
             );
 
-        $this->assertEquals([
+        Assert::equals(\iterator_to_array($view), [
             [
                 'id' => 1,
                 'status' => 'active',
                 'name' => 'Antony',
             ],
-        ], \iterator_to_array($view));
+        ]);
 
-        $this->assertNull($view->getOption(Grid::COUNT));
+        Assert::null($view->getOption(Grid::COUNT));
 
-        $this->assertSame([
+        Assert::same($view->getOption(Grid::PAGINATOR), [
             'limit' => 1,
             'page' => 1,
-        ], $view->getOption(Grid::PAGINATOR));
+        ]);
     }
 
+    #[Test]
     public function testPaginateWithCount(): void
     {
         $schema = new GridSchema();
@@ -66,22 +72,23 @@ final class GeneratorTest extends BaseTest
                 $schema,
             );
 
-        $this->assertEquals([
+        Assert::equals(\iterator_to_array($view), [
             [
                 'id' => 2,
                 'status' => 'active',
                 'name' => 'John',
             ],
-        ], \iterator_to_array($view));
+        ]);
 
-        $this->assertSame(3, $view->getOption(Grid::COUNT));
+        Assert::same($view->getOption(Grid::COUNT), 3);
 
-        $this->assertSame([
+        Assert::same($view->getOption(Grid::PAGINATOR), [
             'limit' => 1,
             'page' => 2,
-        ], $view->getOption(Grid::PAGINATOR));
+        ]);
     }
 
+    #[Test]
     public function testDefaultWithMapping(): void
     {
         $schema = new GridSchema();
@@ -105,18 +112,19 @@ final class GeneratorTest extends BaseTest
                 return $u['name'];
             });
 
-        $this->assertEquals([
+        Assert::equals(\iterator_to_array($view), [
             'John',
-        ], \iterator_to_array($view));
+        ]);
 
-        $this->assertSame(3, $view->getOption(Grid::COUNT));
+        Assert::same($view->getOption(Grid::COUNT), 3);
 
-        $this->assertSame([
+        Assert::same($view->getOption(Grid::PAGINATOR), [
             'limit' => 1,
             'page' => 2,
-        ], $view->getOption(Grid::PAGINATOR));
+        ]);
     }
 
+    #[Test]
     public function testSort(): void
     {
         $schema = new GridSchema();
@@ -135,17 +143,18 @@ final class GeneratorTest extends BaseTest
                 return $u['name'];
             });
 
-        $this->assertEquals([
+        Assert::equals(\iterator_to_array($view), [
             'Bob',
             'John',
             'Antony',
-        ], \iterator_to_array($view));
+        ]);
 
-        $this->assertSame([
+        Assert::same($view->getOption(Grid::SORTERS), [
             'id' => 'desc',
-        ], $view->getOption(Grid::SORTERS));
+        ]);
     }
 
+    #[Test]
     public function testSortAsc(): void
     {
         $schema = new GridSchema();
@@ -164,17 +173,18 @@ final class GeneratorTest extends BaseTest
                 return $u['name'];
             });
 
-        $this->assertEquals([
+        Assert::equals(\iterator_to_array($view), [
             'Antony',
             'John',
             'Bob',
-        ], \iterator_to_array($view));
+        ]);
 
-        $this->assertSame([
+        Assert::same($view->getOption(Grid::SORTERS), [
             'id' => 'asc',
-        ], $view->getOption(Grid::SORTERS));
+        ]);
     }
 
+    #[Test]
     public function testSortUnknown(): void
     {
         $schema = new GridSchema();
@@ -193,9 +203,10 @@ final class GeneratorTest extends BaseTest
                 return $u['name'];
             });
 
-        $this->assertSame([], $view->getOption(Grid::SORTERS));
+        Assert::same($view->getOption(Grid::SORTERS), []);
     }
 
+    #[BeforeTest]
     public function setUp(): void
     {
         parent::setUp();

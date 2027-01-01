@@ -8,16 +8,21 @@ use Cycle\ORM\Transaction\CommandGeneratorInterface;
 use Mockery as m;
 use Spiral\Core\Container;
 use Spiral\Tests\BaseTest;
+use Testo\Assert;
+use Testo\Lifecycle\BeforeTest;
+use Testo\Test;
 
 final class CycleOrmBootloaderRebindingTest extends BaseTest
 {
     private CommandGeneratorInterface $commandGenerator;
 
+    #[Test]
     public function testGetsOrmWithCustomCommandGenerator(): void
     {
-        $this->assertSame($this->commandGenerator, $this->getOrm()->getCommandGenerator());
+        Assert::same($this->getOrm()->getCommandGenerator(), $this->commandGenerator);
     }
 
+    #[BeforeTest]
     protected function setUp(): void
     {
         $this->commandGenerator = m::mock(CommandGeneratorInterface::class);
