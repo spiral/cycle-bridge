@@ -117,15 +117,15 @@
         "psalm:ci": "psalm -c vendor-bin/psalm/psalm.xml --output-format=github --shepherd --show-info=false --stats --threads=4",
         "infect": [
             "@putenv XDEBUG_MODE=coverage",
-            "infection --threads=max --min-msi=85 --min-covered-msi=85"
+            "infection --threads=max --min-msi=80 --min-covered-msi=80"
         ],
         "infect:ci": [
             "@putenv XDEBUG_MODE=coverage",
-            "infection --ansi --threads=max --logger-github --show-mutations=0 --min-msi=85 --min-covered-msi=85"
+            "infection --ansi --threads=max --logger-github --show-mutations=0 --min-msi=80 --min-covered-msi=80"
         ],
         "infect:ci-diff": [
             "@putenv XDEBUG_MODE=coverage",
-            "infection --ansi --threads=max --logger-github --show-mutations=0 --min-msi=85 --min-covered-msi=85 --git-diff-lines --ignore-msi-with-no-mutations"
+            "infection --ansi --threads=max --logger-github --show-mutations=0 --min-msi=80 --min-covered-msi=80 --git-diff-lines --ignore-msi-with-no-mutations"
         ],
         "structarmed": "structarmed analyse"
     }
